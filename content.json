@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "tag": "Professional Free Fire esports coach",
+    "title": "Win the zone.\nWin the match.",
+    "text": "Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. Coaching since 2025.",
+    "stats": [
+      {"n": "12", "l": "Teams coached"},
+      {"n": "#2", "l": "FFPL Season 2"},
+      {"n": "3", "l": "World Series finals"}
+    ]
+  },
+  "results": [
+    {"big": "#2", "text": "Free Fire Pro League Season 2", "top": true},
+    {"big": "Finalist", "text": "Free Fire World Series BD Spring 2026", "top": true},
+    {"big": "Play-ins", "text": "Free Fire Asia Invitational Spring 2026", "top": false},
+    {"big": "Finalist", "text": "Free Fire World Series BD Spring 2025", "top": true},
+    {"big": "Qualified", "text": "Free Fire World Series USA Spring 2026", "top": false},
+    {"big": "#17", "text": "Free Fire Pro League Season 4", "top": false},
+    {"big": "#16", "text": "Free Fire Pro League Season 1", "top": false},
+    {"big": "#22", "text": "Free Fire Pro League Season 3", "top": false}
+  ],
+  "teams": [
+    {"name": "Noxious Blaze", "tag": "BD"},
+    {"name": "T4B Officials", "tag": "BD"},
+    {"name": "Team DK", "tag": "BD"},
+    {"name": "Team Xoast Esports", "tag": "BD"},
+    {"name": "Perfect Rulers", "tag": "BD"},
+    {"name": "Royal Tiger", "tag": "USA"},
+    {"name": "Max Esports", "tag": "BD"},
+    {"name": "Black Bulls Esports", "tag": "PK"},
+    {"name": "Team Error Unit", "tag": "BD"},
+    {"name": "Wargod Esports", "tag": "BD"},
+    {"name": "Obaidul Bhai influencer lobby", "tag": "BD"},
+    {"name": "Hail Cursed", "tag": "BD"},
+    {"name": "BD Champs Officials", "tag": "Founder & IGL"}
+  ],
+  "services": [
+    {"title": "Qualifiers", "text": "In-game open qualify, FFC and round qualify preparation."},
+    {"title": "Game plan and points", "text": "Point collection plans and tempo control for every match."},
+    {"title": "Meta and map reading", "text": "Read the meta, counter it, and predict zones before they close."},
+    {"title": "Fight strategy", "text": "Formations, tactics, pressure handling, clashes and multi-squad fights."},
+    {"title": "Third-party handling", "text": "Engage, handle and predict third parties."},
+    {"title": "Team coordination", "text": "Communication, awareness and combination play."},
+    {"title": "Role-wise improvement", "text": "Firepower, spotting and role training for each athlete."},
+    {"title": "Champion mindset", "text": "Comeback mentality and staying calm under pressure."}
+  ],
+  "plans": [
+    {"name": "1-on-1", "for": "For players", "price": "৳200", "unit": "/ hour", "popular": false, "button": "Book a session",
+     "features": ["Personal session", "Doubt clearing and Q&A", "Role-wise guideline", "Mentoring"]},
+    {"name": "Single fix", "for": "For one specific problem", "price": "৳500", "unit": "/ issue", "popular": false, "button": "Choose this plan",
+     "features": ["1 session", "1 review session", "1 issue fix, your team's choice"]},
+    {"name": "New team", "for": "For new and T3 teams", "price": "৳3000", "unit": "/ month", "popular": false, "button": "Choose this plan",
+     "features": ["3 sessions every week", "Unlimited issue fixes", "Monitoring", "Anytime support", "Mentoring"]},
+    {"name": "Underdog", "for": "For teams ready to climb", "price": "৳5000", "unit": "/ month", "popular": true, "button": "Choose this plan",
+     "features": ["6 sessions every week", "Unlimited issue fixes", "Strategy development as needed", "Game plan provided", "PC client analysis", "Athlete improvement", "Monitoring, mentoring, anytime support"]},
+    {"name": "Official team", "for": "For current official qualified teams", "price": "৳2000", "unit": "+ 12% profit", "popular": false, "button": "Choose this plan",
+     "features": ["Unlimited sessions", "Unlimited issue fixes", "Unlimited strategy development", "Full game plan", "PC client analysis", "Athlete improvement as needed", "Monitoring, mentoring, anytime support"]}
+  ],
+  "products": [
+    {"name": "All About Clash Fight", "old": 400, "price": 200},
+    {"name": "Auto Pickup Priority & Limits", "old": 50, "price": 0},
+    {"name": "Direction Masterclass & Errors", "old": 300, "price": 200},
+    {"name": "Flight Path Reading & Enemy Density", "old": 150, "price": 50},
+    {"name": "Free Fire HD Maps", "old": 100, "price": 0},
+    {"name": "HD Info Maps Pack (all)", "old": 500, "price": 400},
+    {"name": "Quick Recall & Smart Regroup", "old": 500, "price": 400},
+    {"name": "Sniper Safe Landing", "old": 120, "price": 50},
+    {"name": "The Unsupported Flight Path", "old": 400, "price": 250}
+  ],
+  "reviews": [
+    {"text": "Write the client's review here.", "who": "Player name, Team"},
+    {"text": "Write the client's review here.", "who": "Player name, Team"},
+    {"text": "Write the client's review here.", "who": "Player name, Team"}
+  ],
+  "faq": [
+    {"q": "Which languages do you coach in?", "a": "Bengali, English and Hindi."},
+    {"q": "How do I book a session?", "a": "Press any plan button. It opens WhatsApp with your plan already typed in."},
+    {"q": "Which plan should a new team choose?", "a": "New team gives three weekly sessions and unlimited issue fixes. Move to Underdog when you need daily work."},
+    {"q": "How do I get the guides after paying?", "a": "Send your payment details on WhatsApp and the PDF is sent to you directly."}
+  ],
+  "contact": {
+    "location": "Bangladesh",
+    "phone": "(+880) 9658 743 996",
+    "wa": "8809658743996",
+    "email": "ffcoachminhaz@gmail.com",
+    "social": [
+      {"name": "Instagram", "url": "#"},
+      {"name": "Facebook", "url": "#"},
+      {"name": "YouTube", "url": "#"},
+      {"name": "TikTok", "url": "#"},
+      {"name": "Discord", "url": "#"}
+    ]
+  }
+}

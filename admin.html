@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – FF Coach Minhaz</title>
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--line:#26324f;--text:#e9eefb;--muted:#9aa7c4;--orange:#ff8a1f;--red:#ff5a5a;--green:#19c37d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Segoe UI',Arial,sans-serif;padding-bottom:90px}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 14px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number],textarea{width:100%;background:#0a0f1c;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+button{font:inherit;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--orange);color:#1a0d00;font-weight:600}
+button.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+button.x{background:transparent;color:var(--red);border:1px solid var(--line);padding:6px 10px}
+button.sm{padding:6px 10px;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{white-space:nowrap}
+.tabs button.on{background:var(--orange);color:#1a0d00}
+.tabs button:not(.on){background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:6px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--text);font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1120;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}
+#msg{font-size:14px;color:var(--muted)}
+.ok{color:var(--green)!important}.err{color:var(--red)!important}
+h2{font-size:18px;margin:16px 0 4px}
+p.n{color:var(--muted);font-size:14px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Site admin</h1>
+
+  <div id="login" class="card" hidden>
+    <p class="n">Fill this once. It is saved only in this browser.</p>
+    <label>GitHub username (owner of the repo)</label><input type="text" id="o" autocapitalize="none">
+    <label>Repository name</label><input type="text" id="r" autocapitalize="none">
+    <label>Branch</label><input type="text" id="b" value="main" autocapitalize="none">
+    <label>Access token (fine-grained, Contents: read and write)</label><input type="password" id="t">
+    <div class="row" style="justify-content:flex-start;margin-top:14px"><button id="go">Load content</button></div>
+  </div>
+
+  <div id="ed" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="pane"></div>
+    <div class="row" style="justify-content:flex-start;margin-top:20px"><button class="g sm" id="out">Log out</button></div>
+  </div>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <span id="msg">Loaded.</span>
+  <button id="save">Save and publish</button>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var cfg=null,data=null,sha=null,dirty=false;
+var PATH="content.json";
+
+/* what each section looks like: [key,label,type,subfields]. types: s text, a long text, n number, b checkbox, L lines, O list of items */
+var STATS=[["n","Number","s"],["l","Label","s"]];
+var SEC=[
+ ["Hero","hero",[["tag","Small text above headline","s"],["title","Headline (new line = line break)","a"],["text","Paragraph","a"],["stats","Stats","O",STATS]]],
+ ["Results",null,[["results","Tournament results","O",[["big","Big text (e.g. #2, Finalist)","s"],["text","Tournament name","s"],["top","Highlight in blue","b"]]]]],
+ ["Teams",null,[["teams","Teams worked with","O",[["name","Team name","s"],["tag","Country or role","s"]]]]],
+ ["Services",null,[["services","What I coach","O",[["title","Title","s"],["text","Short description","a"]]]]],
+ ["Plans",null,[["plans","Coaching plans","O",[["name","Plan name","s"],["for","Who it is for","s"],["price","Price (e.g. ৳3000)","s"],["unit","Unit (e.g. / month)","s"],["popular","Mark as most chosen","b"],["button","Button text","s"],["features","Features (one per line)","L"]]]]],
+ ["Shop",null,[["products","Guides and maps","O",[["name","Product name","s"],["old","Old price (৳)","n"],["price","Price (৳). 0 shows as Free","n"]]]]],
+ ["Reviews",null,[["reviews","Reviews","O",[["text","Review","a"],["who","Name, team","s"]]]]],
+ ["FAQ",null,[["faq","Questions","O",[["q","Question","s"],["a","Answer","a"]]]]],
+ ["Contact","contact",[["location","Location","s"],["phone","Phone (shown on site)","s"],["wa","WhatsApp number, digits only (8801...)","s"],["email","Email","s"],["social","Social links","O",[["name","Name","s"],["url","Link (https://...)","s"]]]]]]
+];
+
+function blank(sub){var o={};sub.forEach(function(f){o[f[0]]=f[2]=="b"?false:f[2]=="n"?0:f[2]=="L"?[]:""});return o}
+function mk(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function touch(){dirty=true;msg("Unsaved changes")}
+function msg(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
+
+function build(box,obj,fields){
+  fields.forEach(function(f){
+    var k=f[0],lab=f[1],t=f[2],sub=f[3],el;
+    if(t=="O"){
+      box.appendChild(mk("h2","",lab));
+      var list=mk("div");box.appendChild(list);
+      var draw=function(){
+        list.innerHTML="";
+        (obj[k]=obj[k]||[]).forEach(function(item,i){
+          var c=mk("div","card"),r=mk("div","row");
+          var mv=function(d){return function(){var a=obj[k],j=i+d;if(j<0||j>=a.length)return;var x=a[i];a[i]=a[j];a[j]=x;touch();draw()}};
+          var up=mk("button","g sm","↑"),dn=mk("button","g sm","↓"),rm=mk("button","x sm","Delete");
+          up.onclick=mv(-1);dn.onclick=mv(1);
+          rm.onclick=function(){if(confirm("Delete this item?")){obj[k].splice(i,1);touch();draw()}};
+          r.append(up,dn,rm);c.appendChild(r);build(c,item,sub);list.appendChild(c);
+        });
+      };
+      draw();
+      var add=mk("button","g","+ Add");add.onclick=function(){obj[k].push(blank(sub));touch();draw()};
+      box.appendChild(add);return;
+    }
+    if(t=="b"){
+      var w=mk("label","chk"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!obj[k];
+      cb.onchange=function(){obj[k]=cb.checked;touch()};w.append(cb,document.createTextNode(lab));box.appendChild(w);return;
+    }
+    box.appendChild(mk("label","",lab));
+    if(t=="a"||t=="L"){el=document.createElement("textarea");el.value=t=="L"?(obj[k]||[]).join("\n"):obj[k]||"";
+      el.oninput=function(){obj[k]=t=="L"?el.value.split("\n").map(function(x){return x.trim()}).filter(Boolean):el.value;touch()}}
+    else{el=document.createElement("input");el.type=t=="n"?"number":"text";el.value=obj[k]==null?"":obj[k];
+      el.oninput=function(){obj[k]=t=="n"?Number(el.value):el.value;touch()}}
+    box.appendChild(el);
+  });
+}
+
+function show(i){
+  var s=SEC[i],pane=$("pane");pane.innerHTML="";
+  Array.from($("tabs").children).forEach(function(b,j){b.className=j==i?"on":""});
+  build(pane,s[1]?data[s[1]]:data,s[2]);
+}
+function tabs(){
+  var t=$("tabs");t.innerHTML="";
+  SEC.forEach(function(s,i){var b=mk("button","",s[0]);b.onclick=function(){show(i)};t.appendChild(b)});
+  show(0);
+}
+
+/* GitHub API */
+function api(method,body){
+  var u="https://api.github.com/repos/"+cfg.o+"/"+cfg.r+"/contents/"+PATH+(method=="GET"?"?ref="+encodeURIComponent(cfg.b):"");
+  return fetch(u,{method:method,headers:{"Authorization":"Bearer "+cfg.t,"Accept":"application/vnd.github+json"},body:body?JSON.stringify(body):undefined})
+   .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||r.status);return j})});
+}
+function load(){
+  msg("Loading...");
+  api("GET").then(function(j){
+    sha=j.sha;
+    var bytes=Uint8Array.from(atob(j.content.replace(/\n/g,"")),function(c){return c.charCodeAt(0)});
+    data=JSON.parse(new TextDecoder().decode(bytes));
+    localStorage.setItem("ffadmin",JSON.stringify(cfg));
+    $("login").hidden=true;$("ed").hidden=false;$("bar").hidden=false;
+    dirty=false;tabs();msg("Loaded.","ok");
+  }).catch(function(e){
+    $("login").hidden=false;$("ed").hidden=true;$("bar").hidden=true;
+    alert("Could not load: "+e.message+"\nCheck username, repo, branch, token, and that content.json is in the repo.");
+  });
+}
+$("go").onclick=function(){
+  cfg={o:$("o").value.trim(),r:$("r").value.trim(),b:$("b").value.trim()||"main",t:$("t").value.trim()};
+  if(!cfg.o||!cfg.r||!cfg.t){alert("Fill every field.");return}
+  load();
+};
+$("save").onclick=function(){
+  var btn=$("save");btn.disabled=true;msg("Saving...");
+  var json=JSON.stringify(data,null,2)+"\n";
+  api("PUT",{message:"Update site content from admin",content:btoa(unescape(encodeURIComponent(json))),sha:sha,branch:cfg.b})
+   .then(function(j){sha=j.content.sha;dirty=false;msg("Saved. The site updates in 1-2 minutes.","ok")})
+   .catch(function(e){msg("Save failed: "+e.message,"err")})
+   .then(function(){btn.disabled=false});
+};
+$("out").onclick=function(){if(confirm("Log out and forget the token on this device?")){localStorage.removeItem("ffadmin");location.reload()}};
+window.onbeforeunload=function(){if(dirty)return "Unsaved changes"};
+
+try{var sv=JSON.parse(localStorage.getItem("ffadmin")||"null")}catch(x){sv=null}
+if(sv){cfg=sv;load()}else{
+  $("login").hidden=false;
+  var m=location.hostname.match(/^(.+)\.github\.io$/);
+  if(m){$("o").value=m[1];var p=location.pathname.split("/")[1];if(p&&p!="admin.html")$("r").value=p;else $("r").value=m[1]+".github.io"}
+}
+</script>
+</body>
+</html>
