@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#070b14;--panel:#0f1626;--line:#26324f;--text:#e9eefb;--muted:#9aa7c4;--orange:#ff8a1f;--red:#ff5a5a;--green:#19c37d}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Segoe UI',Arial,sans-serif;padding-bottom:90px}
 .w{max-width:760px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:6px 0 14px}
@@ -73,7 +74,7 @@ var SEC=[
  ["Shop",null,[["products","Guides and maps","O",[["name","Product name","s"],["old","Old price (৳)","n"],["price","Price (৳). 0 shows as Free","n"]]]]],
  ["Reviews",null,[["reviews","Reviews","O",[["text","Review","a"],["who","Name, team","s"]]]]],
  ["FAQ",null,[["faq","Questions","O",[["q","Question","s"],["a","Answer","a"]]]]],
- ["Contact","contact",[["location","Location","s"],["phone","Phone (shown on site)","s"],["wa","WhatsApp number, digits only (8801...)","s"],["email","Email","s"],["social","Social links","O",[["name","Name","s"],["url","Link (https://...)","s"]]]]]]
+ ["Contact","contact",[["location","Location","s"],["phone","Phone (shown on site)","s"],["wa","WhatsApp number, digits only (8801...)","s"],["email","Email","s"],["social","Social links","O",[["name","Name","s"],["url","Link (https://...)","s"]]]]]
 ];
 
 function blank(sub){var o={};sub.forEach(function(f){o[f[0]]=f[2]=="b"?false:f[2]=="n"?0:f[2]=="L"?[]:""});return o}
