@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF Coach Minhaz – Free Fire esports coach</title>
+<meta name="description" content="Professional Free Fire esports coaching: strategy, rotations, fight plans and team management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --panel:#0f1626; --line:#1d2740; --text:#e9eefb; --muted:#9aa7c4;
+  --blue:#2f7bff; --orange:#ff8a1f; --green:#19c37d;
+  --head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Barlow','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;font-size:17px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--head);line-height:1.05;font-weight:800}
+h2{font-size:clamp(34px,6vw,52px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:34px}
+.btn{display:inline-block;background:var(--orange);color:#1a0d00;font-weight:600;padding:14px 26px;border-radius:10px;border:0;cursor:pointer;font-size:16px;font-family:var(--body)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn:hover{filter:brightness(1.1)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand b{color:var(--orange)}
+.links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+@media(max-width:760px){.links{display:none}}
+
+/* hero – the shrinking safe-zone rings are the one memorable element */
+.hero{position:relative;overflow:hidden;padding:64px 0 80px}
+.zone{position:absolute;right:-120px;top:50%;translate:0 -50%;width:560px;height:560px;pointer-events:none}
+.zone i{position:absolute;inset:0;border:2px solid var(--blue);border-radius:50%;opacity:.35;animation:shrink 7s ease-in-out infinite alternate}
+.zone i:nth-child(2){inset:70px;opacity:.5;animation-delay:.4s}
+.zone i:nth-child(3){inset:140px;border-color:var(--orange);opacity:.7;animation-delay:.8s}
+.zone i:nth-child(4){inset:230px;background:var(--orange);opacity:.9;border:0;animation:none}
+@keyframes shrink{to{transform:scale(.86)}}
+@media(prefers-reduced-motion:reduce){.zone i{animation:none}}
+.hero .wrap{position:relative}
+.hero small{color:var(--orange);font-weight:600;font-size:16px}
+.hero h1{font-size:clamp(54px,12vw,112px);margin:8px 0 14px}
+.hero p{color:var(--muted);max-width:44ch;margin-bottom:28px;font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.stats{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;max-width:520px}
+.stats div b{display:block;font-family:var(--head);font-size:34px;color:var(--text)}
+.stats div span{color:var(--muted);font-size:14px}
+
+/* achievements */
+.ach{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.ach div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:10px;padding:16px 18px}
+.ach div.top{border-left-color:var(--blue)}
+.ach b{font-family:var(--head);font-size:26px;display:block}
+.ach span{color:var(--muted);font-size:15px}
+
+/* experience */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:15px}
+.chips em{font-style:normal;color:var(--muted);margin-left:6px;font-size:13px}
+
+/* speciality */
+.spec{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.spec div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.spec h3{font-size:24px;margin-bottom:6px}
+.spec p{color:var(--muted);font-size:15px}
+
+/* pricing */
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--orange);position:relative}
+.plan.pop::before{content:"Most chosen";position:absolute;top:-13px;left:22px;background:var(--orange);color:#1a0d00;font-size:13px;font-weight:600;padding:2px 12px;border-radius:999px}
+.plan h3{font-size:30px}
+.plan .for{color:var(--muted);font-size:14px;margin-bottom:12px}
+.price{font-family:var(--head);font-size:40px;font-weight:800;margin-bottom:14px}
+.price small{font-family:var(--body);font-size:15px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;margin-bottom:22px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative;font-size:15px;color:var(--muted)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.plan .btn{text-align:center}
+
+/* shop */
+.shop{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:14px;font-family:var(--head);font-weight:800;font-size:26px;line-height:1;background:linear-gradient(135deg,#10234d,#0a1226)}
+.item:nth-child(3n+2) .cover{background:linear-gradient(135deg,#4a2606,#1a0d03)}
+.item:nth-child(3n) .cover{background:linear-gradient(135deg,#0b3a2a,#06150f)}
+.item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{font-size:20px;line-height:1.15}
+.item .p{margin-top:auto;display:flex;align-items:baseline;gap:8px}
+.item .p b{font-family:var(--head);font-size:26px}
+.item .p s{color:var(--muted);font-size:14px}
+.item .btn{padding:10px;text-align:center;font-size:15px}
+
+/* testimonials */
+.quotes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.quotes blockquote{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--muted);font-size:15px}
+.quotes cite{display:block;margin-top:10px;color:var(--text);font-style:normal;font-weight:600}
+
+/* faq */
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:16px 18px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+/* contact */
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.contact h2{margin-bottom:6px}
+.contact p{color:var(--muted)}
+.contact ul{list-style:none;display:grid;gap:10px}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.social a{border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:14px}
+.social a:hover{border-color:var(--orange)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#04200f;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">FF Coach <b>Minhaz</b></a>
+    <nav class="links" aria-label="Main">
+      <a href="#results">Results</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#plans" style="padding:9px 18px;font-size:15px">Book a session</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="zone" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <small>Professional Free Fire esports coach</small>
+    <h1>Win the zone.<br>Win the match.</h1>
+    <p>Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. Coaching since 2025.</p>
+    <div class="cta">
+      <a class="btn" href="#plans">Book a session</a>
+      <a class="btn ghost" href="#shop">Browse guides</a>
+    </div>
+    <div class="stats">
+      <div><b>12</b><span>Teams coached</span></div>
+      <div><b>#2</b><span>FFPL Season 2</span></div>
+      <div><b>3</b><span>World Series finals</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>Tournament results</h2>
+    <p class="lead">National and international tournaments, coached from the sideline.</p>
+    <div class="ach">
+      <div class="top"><b>#2</b><span>Free Fire Pro League Season 2</span></div>
+      <div class="top"><b>Finalist</b><span>Free Fire World Series BD Spring 2026</span></div>
+      <div><b>Play-ins</b><span>Free Fire Asia Invitational Spring 2026</span></div>
+      <div class="top"><b>Finalist</b><span>Free Fire World Series BD Spring 2025</span></div>
+      <div><b>Qualified</b><span>Free Fire World Series USA Spring 2026</span></div>
+      <div><b>#17</b><span>Free Fire Pro League Season 4</span></div>
+      <div><b>#16</b><span>Free Fire Pro League Season 1</span></div>
+      <div><b>#22</b><span>Free Fire Pro League Season 3</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2>Teams worked with</h2>
+    <p class="lead">Bangladesh, Pakistan and USA.</p>
+    <div class="chips">
+      <span>Noxious Blaze<em>BD</em></span><span>T4B Officials<em>BD</em></span><span>Team DK<em>BD</em></span>
+      <span>Team Xoast Esports<em>BD</em></span><span>Perfect Rulers<em>BD</em></span><span>Royal Tiger<em>USA</em></span>
+      <span>Max Esports<em>BD</em></span><span>Black Bulls Esports<em>PK</em></span><span>Team Error Unit<em>BD</em></span>
+      <span>Wargod Esports<em>BD</em></span><span>Obaidul Bhai influencer lobby<em>BD</em></span><span>Hail Cursed<em>BD</em></span>
+      <span>BD Champs Officials<em>Founder &amp; IGL</em></span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What I coach</h2>
+    <p class="lead">Every plan is built around your team's role setup and your weak points.</p>
+    <div class="spec">
+      <div><h3>Qualifiers</h3><p>In-game open qualify, FFC and round qualify preparation.</p></div>
+      <div><h3>Game plan and points</h3><p>Point collection plans and tempo control for every match.</p></div>
+      <div><h3>Meta and map reading</h3><p>Read the meta, counter it, and predict zones before they close.</p></div>
+      <div><h3>Fight strategy</h3><p>Formations, tactics, pressure handling, clashes and multi-squad fights.</p></div>
+      <div><h3>Third-party handling</h3><p>Engage, handle and predict third parties.</p></div>
+      <div><h3>Team coordination</h3><p>Communication, awareness and combination play.</p></div>
+      <div><h3>Role-wise improvement</h3><p>Firepower, spotting and role training for each athlete.</p></div>
+      <div><h3>Champion mindset</h3><p>Comeback mentality and staying calm under pressure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>Coaching plans</h2>
+    <p class="lead">Pick the plan that matches where your team is today.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>1-on-1</h3><div class="for">For players</div>
+        <div class="price">৳200 <small>/ hour</small></div>
+        <ul><li>Personal session</li><li>Doubt clearing and Q&amp;A</li><li>Role-wise guideline</li><li>Mentoring</li></ul>
+        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20to%20book%20a%201-on-1%20session" target="_blank" rel="noopener">Book a session</a>
+      </div>
+      <div class="plan">
+        <h3>Single fix</h3><div class="for">For one specific problem</div>
+        <div class="price">৳500 <small>/ issue</small></div>
+        <ul><li>1 session</li><li>1 review session</li><li>1 issue fix, your team's choice</li></ul>
+        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20the%20Single%20fix%20plan" target="_blank" rel="noopener">Choose this plan</a>
+      </div>
+      <div class="plan">
+        <h3>New team</h3><div class="for">For new and T3 teams</div>
+        <div class="price">৳3000 <small>/ month</small></div>
+        <ul><li>3 sessions every week</li><li>Unlimited issue fixes</li><li>Monitoring</li><li>Anytime support</li><li>Mentoring</li></ul>
+        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20the%20New%20team%20plan" target="_blank" rel="noopener">Choose this plan</a>
+      </div>
+      <div class="plan pop">
+        <h3>Underdog</h3><div class="for">For teams ready to climb</div>
+        <div class="price">৳5000 <small>/ month</small></div>
+        <ul><li>6 sessions every week</li><li>Unlimited issue fixes</li><li>Strategy development as needed</li><li>Game plan provided</li><li>PC client analysis</li><li>Athlete improvement</li><li>Monitoring, mentoring, anytime support</li></ul>
+        <a class="btn" href="https://wa.me/8809658743996?text=I%20want%20the%20Underdog%20plan" target="_blank" rel="noopener">Choose this plan</a>
+      </div>
+      <div class="plan">
+        <h3>Official team</h3><div class="for">For current official qualified teams</div>
+        <div class="price">৳2000 <small>+ 12% profit</small></div>
+        <ul><li>Unlimited sessions</li><li>Unlimited issue fixes</li><li>Unlimited strategy development</li><li>Full game plan</li><li>PC client analysis</li><li>Athlete improvement as needed</li><li>Monitoring, mentoring, anytime support</li></ul>
+        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20the%20Official%20team%20plan" target="_blank" rel="noopener">Choose this plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <h2>Guides and maps</h2>
+    <p class="lead">PDF guides and HD info maps. Pay and receive on WhatsApp.</p>
+    <div class="shop" id="shopGrid"></div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <h2>What teams say</h2>
+    <p class="lead">Replace these with real reviews and screenshots from clients.</p>
+    <div class="quotes">
+      <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
+      <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
+      <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <p class="lead">&nbsp;</p>
+    <details><summary>Which languages do you coach in?</summary><p>Bengali, English and Hindi.</p></details>
+    <details><summary>How do I book a session?</summary><p>Press any plan button. It opens WhatsApp with your plan already typed in.</p></details>
+    <details><summary>Which plan should a new team choose?</summary><p>New team gives three weekly sessions and unlimited issue fixes. Move to Underdog when you need daily work.</p></details>
+    <details><summary>How do I get the guides after paying?</summary><p>Send your payment details on WhatsApp and the PDF is sent to you directly.</p></details>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Let's plan your next match</h2>
+        <p>Message on WhatsApp for the fastest reply.</p>
+        <div class="social">
+          <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">Discord</a>
+        </div>
+      </div>
+      <ul>
+        <li>Bangladesh</li>
+        <li><a href="tel:+8809658743996">(+880) 9658 743 996</a></li>
+        <li><a href="mailto:ffcoachminhaz@gmail.com">ffcoachminhaz@gmail.com</a></li>
+        <li><a class="btn" href="https://wa.me/8809658743996" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 FF Coach Minhaz. All rights reserved.</footer>
+<a class="wa" href="https://wa.me/8809658743996" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+// name, old price, new price (৳)
+var products=[
+ ["All About Clash Fight",400,200],
+ ["Auto Pickup Priority &amp; Limits",50,0],
+ ["Direction Masterclass &amp; Errors",300,200],
+ ["Flight Path Reading &amp; Enemy Density",150,50],
+ ["Free Fire HD Maps",100,0],
+ ["HD Info Maps Pack (all)",500,400],
+ ["Quick Recall &amp; Smart Regroup",500,400],
+ ["Sniper Safe Landing",120,50],
+ ["The Unsupported Flight Path",400,250]
+];
+var html="";
+products.forEach(function(p){
+  var free=p[2]===0;
+  var msg=encodeURIComponent("I want to get: "+p[0].replace(/&amp;/g,"&"));
+  html+='<article class="item"><div class="cover">'+p[0]+'</div><div class="body"><h3>'+p[0]+'</h3>'+
+  '<div class="p"><b>'+(free?"Free":"৳"+p[2])+'</b><s>৳'+p[1]+'</s></div>'+
+  '<a class="btn" href="https://wa.me/8809658743996?text='+msg+'" target="_blank" rel="noopener">'+(free?"Get it free":"Buy now")+'</a></div></article>';
+});
+document.getElementById("shopGrid").innerHTML=html;
+</script>
+</body>
+</html>
