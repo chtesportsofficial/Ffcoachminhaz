@@ -250,47 +250,56 @@
     {
       "name": "All About Clash Fight",
       "old": 400,
-      "price": 200
+      "price": 200,
+      "image": "images/1795932583327.webp"
     },
     {
       "name": "Auto Pickup Priority & Limits",
       "old": 50,
-      "price": 0
+      "price": 0,
+      "image": "images/1795932633222.webp"
     },
     {
       "name": "Direction Masterclass & Errors",
       "old": 300,
-      "price": 200
+      "price": 200,
+      "image": "images/1795932675337.webp"
     },
     {
       "name": "Flight Path Reading & Enemy Density",
       "old": 150,
-      "price": 50
+      "price": 50,
+      "image": "images/1795932694260.webp"
     },
     {
       "name": "Free Fire HD Maps",
       "old": 100,
-      "price": 0
+      "price": 0,
+      "image": "images/1795932750267.webp"
     },
     {
       "name": "HD Info Maps Pack (all)",
       "old": 500,
-      "price": 400
+      "price": 400,
+      "image": "images/1795932773022.webp"
     },
     {
       "name": "Quick Recall & Smart Regroup",
       "old": 500,
-      "price": 400
+      "price": 400,
+      "image": "images/1795932800389.webp"
     },
     {
       "name": "Sniper Safe Landing",
       "old": 120,
-      "price": 50
+      "price": 50,
+      "image": "images/1795932820019.webp"
     },
     {
       "name": "The Unsupported Flight Path",
       "old": 400,
-      "price": 250
+      "price": 250,
+      "image": "images/1795932852807.webp"
     }
   ],
   "reviews": [
@@ -355,7 +364,9 @@
   },
   "text": {
     "svc_h": "MOST EXPERTISE ON TOPICS",
-    "svc_l": "SPECIALITY"
+    "svc_l": "SPECIALITY",
+    "shop_h": "Products by Category ",
+    "shop_l": "Guides and maps. PDF guides and HD info maps."
   },
   "site": {
     "logo": "images/1795932198028.webp"
