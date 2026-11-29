@@ -51,7 +51,7 @@ var previews={};
 var BLANK={
  gallery:{image:""},
  results:{big:"New",text:"Tournament name",top:false},
- teams:{name:"Team name",tag:"BD"},
+ teams:{name:"Team name",tag:"BD",logo:""},
  services:{title:"New service",text:"Describe it here."},
  plans:{name:"New plan",for:"Who it is for",price:"৳0",unit:"/ month",popular:false,button:"Choose this plan",features:["Feature"]},
  products:{name:"New product",old:0,price:0},
@@ -206,6 +206,8 @@ function wire(d){
   st.textContent='[data-img]{outline:1px dashed rgba(47,123,255,.7);outline-offset:2px;cursor:pointer}'+
    '[data-img]:empty::before{content:"+ Add image";display:block;text-align:center;color:#ff8a1f;font:600 14px system-ui,sans-serif;border:1.5px dashed #ff8a1f;border-radius:10px;padding:16px}'+
    '.logo:empty,.hphoto:empty,.gal .g:empty{display:block!important}.logo:empty::before{padding:4px 8px!important;font-size:12px!important}'+
+   '.tl:empty{display:inline-block!important}.tl:empty::before{content:"+ logo"!important;padding:3px 8px!important;font-size:11px!important}'+
+   '[data-p]:empty{display:inline-block!important;min-width:48px}[data-p]:empty::before{content:"(empty)";color:#6b7794;font-size:.8em}'+
    '[data-p]{outline:1px dashed rgba(255,138,31,.45);outline-offset:2px;cursor:text;min-width:14px}'+
    '[data-p]:focus{outline:2px solid #ff8a1f;background:rgba(255,138,31,.12)}'+
    '.ed-sel{box-shadow:0 0 0 2px #2f7bff}'+

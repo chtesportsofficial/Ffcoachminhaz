@@ -9,91 +9,103 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070b14; --panel:#0f1626; --line:#1d2740; --text:#e9eefb; --muted:#9aa7c4;
+  --bg:#070b14; --panel:#0e1526; --line:#1c2640; --text:#eef2fc; --muted:#98a5c3;
   --blue:#2f7bff; --orange:#ff8a1f; --green:#19c37d;
   --head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
   --body:'Barlow','Segoe UI',Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;font-size:17px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;font-size:17px}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
+section{padding:52px 0}
 h1,h2,h3{font-family:var(--head);line-height:1.05;font-weight:800}
-h2{font-size:clamp(34px,6vw,52px);margin-bottom:10px}
-.lead{color:var(--muted);max-width:56ch;margin-bottom:34px}
-.btn{display:inline-block;background:var(--orange);color:#1a0d00;font-weight:600;padding:14px 26px;border-radius:10px;border:0;cursor:pointer;font-size:16px;font-family:var(--body)}
-.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+h2{font-size:clamp(32px,6vw,46px);margin-bottom:10px}
+h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--orange);margin-top:10px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:24px}
+.btn{display:inline-block;background:var(--orange);color:#1a0d00;font-weight:600;padding:13px 24px;border-radius:10px;border:0;cursor:pointer;font-size:16px;font-family:var(--body)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid #2a3858}
 .btn:hover{filter:brightness(1.1)}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.5px}
 .brand b{color:var(--orange)}
+.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
 .links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 @media(max-width:760px){.links{display:none}}
 
-/* hero – the shrinking safe-zone rings are the one memorable element */
-.hero{position:relative;overflow:hidden;padding:64px 0 80px}
-.zone{position:absolute;right:-120px;top:50%;translate:0 -50%;width:560px;height:560px;pointer-events:none}
-.zone i{position:absolute;inset:0;border:2px solid var(--blue);border-radius:50%;opacity:.35;animation:shrink 7s ease-in-out infinite alternate}
-.zone i:nth-child(2){inset:70px;opacity:.5;animation-delay:.4s}
-.zone i:nth-child(3){inset:140px;border-color:var(--orange);opacity:.7;animation-delay:.8s}
-.zone i:nth-child(4){inset:230px;background:var(--orange);opacity:.9;border:0;animation:none}
-@keyframes shrink{to{transform:scale(.86)}}
-@media(prefers-reduced-motion:reduce){.zone i{animation:none}}
+/* hero: plain background, no animation */
+.hero{padding:52px 0 60px;background:linear-gradient(180deg,#0b1326,var(--bg))}
 .hero .wrap{position:relative}
 .hero small{color:var(--orange);font-weight:600;font-size:16px}
-.hero h1{font-size:clamp(54px,12vw,112px);margin:8px 0 14px}
-.hero p{color:var(--muted);max-width:44ch;margin-bottom:28px;font-size:19px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
-.stats{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;max-width:520px}
-.stats div b{display:block;font-family:var(--head);font-size:34px;color:var(--text)}
+.hero h1{font-size:clamp(52px,12vw,104px);margin:8px 0 14px}
+.hero p{color:var(--muted);max-width:44ch;margin-bottom:26px;font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.stats{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;max-width:520px}
+.stats div b{display:block;font-family:var(--head);font-size:34px}
 .stats div span{color:var(--muted);font-size:14px}
+.hphoto{margin-top:30px;max-width:340px}
+.hphoto:empty{display:none}
+.hphoto img{width:100%;display:block;border-radius:18px}
+@media(min-width:860px){.hphoto{position:absolute;right:0;top:50%;translate:0 -50%;width:340px;margin:0}}
 
-/* achievements */
-.ach{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.ach div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:10px;padding:16px 18px}
-.ach div.top{border-left-color:var(--blue)}
-.ach b{font-family:var(--head);font-size:26px;display:block}
-.ach span{color:var(--muted);font-size:15px}
+/* achievements: simple list */
+.ach{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.ach>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);text-transform:uppercase;font-size:15px;letter-spacing:.2px;color:var(--muted);line-height:1.35}
+.ach>div::before{content:"🏆";flex:none}
+.ach b{color:var(--orange);font-weight:600}
+.ach .top{color:var(--text)}
 
-/* experience */
+/* teams */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:15px}
-.chips b{font-weight:400}
-.chips em{font-style:normal;color:var(--muted);margin-left:6px;font-size:13px}
+.chips>span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px}
+.chips b{font-weight:500}
+.chips em{font-style:normal;color:var(--muted);font-size:13px}
+.tl img{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block}
+.tl:empty{display:none}
 
-/* speciality */
-.spec{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.spec div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-.spec h3{font-size:24px;margin-bottom:6px}
-.spec p{color:var(--muted);font-size:15px}
+/* speciality: simple ticked list */
+.svc{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.svc>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.svc>div::before{content:"✓";color:var(--orange);font-weight:700;flex:none}
+.svc h3{font-family:var(--body);font-size:16px;font-weight:600;line-height:1.35}
+.svc p{color:var(--muted);font-size:14px;margin-top:1px}
+.svc p:empty{display:none}
 
-/* pricing */
-.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:stretch}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+/* swipe rows */
+.car{position:relative}
+.cbar{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 8px}
+.cb{width:38px;height:38px;border-radius:50%;border:1px solid #2a3858;background:var(--panel);color:var(--text);font-size:22px;line-height:1;cursor:pointer}
+.cb:hover{border-color:var(--orange)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 14px;margin:0 -20px;scroll-padding-left:20px;scrollbar-width:thin;scrollbar-color:#2a3858 transparent;-webkit-overflow-scrolling:touch}
+.track>*{flex:0 0 min(80%,290px);scroll-snap-align:start}
+.hint{color:var(--muted);font-size:13px;margin-top:2px}
+
+/* plans */
+.plan{background:linear-gradient(180deg,#111a30,var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
 .plan.pop{border:2px solid var(--orange);position:relative}
-.plan.pop::before{content:"Most chosen";position:absolute;top:-13px;left:22px;background:var(--orange);color:#1a0d00;font-size:13px;font-weight:600;padding:2px 12px;border-radius:999px}
+.plan.pop::before{content:"Most chosen";position:absolute;top:-13px;left:20px;background:var(--orange);color:#1a0d00;font-size:13px;font-weight:600;padding:2px 12px;border-radius:999px}
 .plan h3{font-size:30px}
-.plan .for{color:var(--muted);font-size:14px;margin-bottom:12px}
-.price{font-family:var(--head);font-size:40px;font-weight:800;margin-bottom:14px}
+.plan .for{color:var(--muted);font-size:14px;margin-bottom:10px}
+.price{font-family:var(--head);font-size:40px;font-weight:800;margin-bottom:12px}
 .price small{font-family:var(--body);font-size:15px;color:var(--muted);font-weight:400}
-.plan ul{list-style:none;margin-bottom:22px;flex:1}
-.plan li{padding:6px 0 6px 26px;position:relative;font-size:15px;color:var(--muted)}
+.plan ul{list-style:none;margin-bottom:20px;flex:1}
+.plan li{padding:5px 0 5px 24px;position:relative;font-size:15px;color:var(--muted)}
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
 .plan .btn{text-align:center}
 
 /* shop */
-.shop{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.cover{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:14px;font-family:var(--head);font-weight:800;font-size:26px;line-height:1;background:linear-gradient(135deg,#10234d,#0a1226)}
-.item:nth-child(3n+2) .cover{background:linear-gradient(135deg,#4a2606,#1a0d03)}
-.item:nth-child(3n) .cover{background:linear-gradient(135deg,#0b3a2a,#06150f)}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:14px;font-family:var(--head);font-weight:800;font-size:26px;line-height:1;background:linear-gradient(135deg,#10234d,#0a1226)}
+.track>.item:nth-child(3n+2) .cover{background:linear-gradient(135deg,#4a2606,#1a0d03)}
+.track>.item:nth-child(3n) .cover{background:linear-gradient(135deg,#0b3a2a,#06150f)}
+.cover.ci{padding:0;overflow:hidden;background:#05080f}
+.cover img{width:100%;height:100%;object-fit:contain;display:block}
 .item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .item h3{font-size:20px;line-height:1.15}
 .item .p{margin-top:auto;display:flex;align-items:baseline;gap:8px}
@@ -101,39 +113,22 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .item .p s{color:var(--muted);font-size:14px}
 .item .btn{padding:10px;text-align:center;font-size:15px}
 
-/* testimonials */
-.quotes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.quotes blockquote{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--muted);font-size:15px}
-.quotes cite{display:block;margin-top:10px;color:var(--text);font-style:normal;font-weight:600}
-
-/* faq */
-details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:16px 18px}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:10px;font-size:15px}
-
-/* contact */
-.contact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.contact h2{margin-bottom:6px}
-.contact p{color:var(--muted)}
-.contact ul{list-style:none;display:grid;gap:10px}
-.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.social a{border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:14px}
-.social a:hover{border-color:var(--orange)}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90px}
-.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#04200f;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-.brand{display:flex;align-items:center;gap:10px}
-.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
-.logo:empty,.hphoto:empty,.gal .g:empty{display:none}
-.hphoto{margin-top:30px;max-width:360px}
-.hphoto img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
-@media(min-width:860px){.hphoto{position:absolute;right:0;top:50%;translate:0 -50%;width:340px;margin:0}}
-.cover.ci{padding:0;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:contain;display:block}
+/* gallery */
 .gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .gal .g{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .g:empty{display:none}
+
+/* contact */
+.contact{background:linear-gradient(180deg,#111a30,var(--panel));border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.contact h2{margin-bottom:6px}
+.contact p{color:var(--muted)}
+.contact ul{list-style:none;display:grid;gap:10px;align-content:start}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.social a{border:1px solid #2a3858;border-radius:8px;padding:6px 14px;font-size:14px}
+.social a:hover{border-color:var(--orange)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#04200f;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -142,7 +137,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="logo" id="logo" data-img="site.logo"></span>FF Coach <b>Minhaz</b></a>
     <nav class="links" aria-label="Main">
-      <a href="#results">Results</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#results">Achievements</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn" href="#plans" style="padding:9px 18px;font-size:15px">Book a session</a>
   </div>
@@ -150,7 +145,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 
 <main id="top">
 <section class="hero">
-  <div class="zone" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <small id="h_tag" data-p="hero.tag">Professional Free Fire esports coach</small>
     <h1 id="h_title" data-p="hero.title">Win the zone.<br>Win the match.</h1>
@@ -159,43 +153,23 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
       <a class="btn" href="#plans">Book a session</a>
       <a class="btn ghost" href="#shop">Browse guides</a>
     </div>
-    <div class="stats" id="h_stats" data-list="hero.stats">
-      <div><b>12</b><span>Teams coached</span></div>
-      <div><b>#2</b><span>FFPL Season 2</span></div>
-      <div><b>3</b><span>World Series finals</span></div>
-    </div>
+    <div class="stats" id="h_stats" data-list="hero.stats"></div>
     <div class="hphoto" id="h_img" data-img="hero.image"></div>
   </div>
 </section>
 
 <section id="results">
   <div class="wrap">
-    <h2 data-p="text.res_h">Tournament results</h2>
-    <p class="lead" data-p="text.res_l">National and international tournaments, coached from the sideline.</p>
-    <div class="ach" id="r_ach" data-list="results">
-      <div class="top"><b>#2</b><span>Free Fire Pro League Season 2</span></div>
-      <div class="top"><b>Finalist</b><span>Free Fire World Series BD Spring 2026</span></div>
-      <div><b>Play-ins</b><span>Free Fire Asia Invitational Spring 2026</span></div>
-      <div class="top"><b>Finalist</b><span>Free Fire World Series BD Spring 2025</span></div>
-      <div><b>Qualified</b><span>Free Fire World Series USA Spring 2026</span></div>
-      <div><b>#17</b><span>Free Fire Pro League Season 4</span></div>
-      <div><b>#16</b><span>Free Fire Pro League Season 1</span></div>
-      <div><b>#22</b><span>Free Fire Pro League Season 3</span></div>
-    </div>
+    <h2 data-p="text.res_h">Achievements</h2>
+    <p class="lead" data-p="text.res_l">Experienced in national and international tournaments</p>
+    <div class="ach" id="r_ach" data-list="results"></div>
   </div>
 </section>
 
 <section id="experience" style="padding-top:0">
   <div class="wrap">
     <h2 data-p="text.team_h">Teams worked with</h2>
-    <p class="lead" data-p="text.team_l">Bangladesh, Pakistan and USA.</p>
-    <div class="chips" id="r_teams" data-list="teams">
-      <span>Noxious Blaze<em>BD</em></span><span>T4B Officials<em>BD</em></span><span>Team DK<em>BD</em></span>
-      <span>Team Xoast Esports<em>BD</em></span><span>Perfect Rulers<em>BD</em></span><span>Royal Tiger<em>USA</em></span>
-      <span>Max Esports<em>BD</em></span><span>Black Bulls Esports<em>PK</em></span><span>Team Error Unit<em>BD</em></span>
-      <span>Wargod Esports<em>BD</em></span><span>Obaidul Bhai influencer lobby<em>BD</em></span><span>Hail Cursed<em>BD</em></span>
-      <span>BD Champs Officials<em>Founder &amp; IGL</em></span>
-    </div>
+    <div class="chips" id="r_teams" data-list="teams" style="margin-top:20px"></div>
   </div>
 </section>
 
@@ -203,63 +177,29 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
   <div class="wrap">
     <h2 data-p="text.svc_h">What I coach</h2>
     <p class="lead" data-p="text.svc_l">Every plan is built around your team's role setup and your weak points.</p>
-    <div class="spec" id="r_spec" data-list="services">
-      <div><h3>Qualifiers</h3><p>In-game open qualify, FFC and round qualify preparation.</p></div>
-      <div><h3>Game plan and points</h3><p>Point collection plans and tempo control for every match.</p></div>
-      <div><h3>Meta and map reading</h3><p>Read the meta, counter it, and predict zones before they close.</p></div>
-      <div><h3>Fight strategy</h3><p>Formations, tactics, pressure handling, clashes and multi-squad fights.</p></div>
-      <div><h3>Third-party handling</h3><p>Engage, handle and predict third parties.</p></div>
-      <div><h3>Team coordination</h3><p>Communication, awareness and combination play.</p></div>
-      <div><h3>Role-wise improvement</h3><p>Firepower, spotting and role training for each athlete.</p></div>
-      <div><h3>Champion mindset</h3><p>Comeback mentality and staying calm under pressure.</p></div>
-    </div>
+    <div class="svc" id="r_spec" data-list="services"></div>
   </div>
 </section>
 
 <section id="plans">
   <div class="wrap">
     <h2 data-p="text.plan_h">Coaching plans</h2>
-    <p class="lead" data-p="text.plan_l">Pick the plan that matches where your team is today.</p>
-    <div class="plans" id="r_plans" data-list="plans">
-      <div class="plan">
-        <h3>1-on-1</h3><div class="for">For players</div>
-        <div class="price">৳200 <small>/ hour</small></div>
-        <ul><li>Personal session</li><li>Doubt clearing and Q&amp;A</li><li>Role-wise guideline</li><li>Mentoring</li></ul>
-        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20to%20book%20a%201-on-1%20session" target="_blank" rel="noopener">Book a session</a>
-      </div>
-      <div class="plan">
-        <h3>Single fix</h3><div class="for">For one specific problem</div>
-        <div class="price">৳500 <small>/ issue</small></div>
-        <ul><li>1 session</li><li>1 review session</li><li>1 issue fix, your team's choice</li></ul>
-        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20the%20Single%20fix%20plan" target="_blank" rel="noopener">Choose this plan</a>
-      </div>
-      <div class="plan">
-        <h3>New team</h3><div class="for">For new and T3 teams</div>
-        <div class="price">৳3000 <small>/ month</small></div>
-        <ul><li>3 sessions every week</li><li>Unlimited issue fixes</li><li>Monitoring</li><li>Anytime support</li><li>Mentoring</li></ul>
-        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20the%20New%20team%20plan" target="_blank" rel="noopener">Choose this plan</a>
-      </div>
-      <div class="plan pop">
-        <h3>Underdog</h3><div class="for">For teams ready to climb</div>
-        <div class="price">৳5000 <small>/ month</small></div>
-        <ul><li>6 sessions every week</li><li>Unlimited issue fixes</li><li>Strategy development as needed</li><li>Game plan provided</li><li>PC client analysis</li><li>Athlete improvement</li><li>Monitoring, mentoring, anytime support</li></ul>
-        <a class="btn" href="https://wa.me/8809658743996?text=I%20want%20the%20Underdog%20plan" target="_blank" rel="noopener">Choose this plan</a>
-      </div>
-      <div class="plan">
-        <h3>Official team</h3><div class="for">For current official qualified teams</div>
-        <div class="price">৳2000 <small>+ 12% profit</small></div>
-        <ul><li>Unlimited sessions</li><li>Unlimited issue fixes</li><li>Unlimited strategy development</li><li>Full game plan</li><li>PC client analysis</li><li>Athlete improvement as needed</li><li>Monitoring, mentoring, anytime support</li></ul>
-        <a class="btn ghost" href="https://wa.me/8809658743996?text=I%20want%20the%20Official%20team%20plan" target="_blank" rel="noopener">Choose this plan</a>
-      </div>
+    <p class="lead" data-p="text.plan_l">Pick the plan that matches where your team is today. Swipe to see all.</p>
+    <div class="car">
+      <div class="cbar"><button class="cb" data-d="-1" aria-label="Previous">‹</button><button class="cb" data-d="1" aria-label="Next">›</button></div>
+      <div class="track" id="r_plans" data-list="plans"></div>
     </div>
   </div>
 </section>
 
-<section id="shop">
+<section id="shop" style="padding-top:20px">
   <div class="wrap">
     <h2 data-p="text.shop_h">Guides and maps</h2>
     <p class="lead" data-p="text.shop_l">PDF guides and HD info maps. Pay and receive on WhatsApp.</p>
-    <div class="shop" id="shopGrid" data-list="products"></div>
+    <div class="car">
+      <div class="cbar"><button class="cb" data-d="-1" aria-label="Previous">‹</button><button class="cb" data-d="1" aria-label="Next">›</button></div>
+      <div class="track" id="shopGrid" data-list="products"></div>
+    </div>
   </div>
 </section>
 
@@ -271,38 +211,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
   </div>
 </section>
 
-<section id="reviews" style="padding-top:0">
-  <div class="wrap">
-    <h2 data-p="text.rev_h">What teams say</h2>
-    <p class="lead" data-p="text.rev_l">Replace these with real reviews and screenshots from clients.</p>
-    <div class="quotes" id="r_quotes" data-list="reviews">
-      <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
-      <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
-      <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <h2 data-p="text.faq_h">Common questions</h2>
-    <p class="lead">&nbsp;</p>
-    <div id="r_faq" data-list="faq"><details><summary>Which languages do you coach in?</summary><p>Bengali, English and Hindi.</p></details>
-    <details><summary>How do I book a session?</summary><p>Press any plan button. It opens WhatsApp with your plan already typed in.</p></details>
-    <details><summary>Which plan should a new team choose?</summary><p>New team gives three weekly sessions and unlimited issue fixes. Move to Underdog when you need daily work.</p></details>
-    <details><summary>How do I get the guides after paying?</summary><p>Send your payment details on WhatsApp and the PDF is sent to you directly.</p></details></div>
-  </div>
-</section>
-
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="contact">
       <div>
         <h2 data-p="text.con_h">Let's plan your next match</h2>
         <p data-p="text.con_l">Message on WhatsApp for the fastest reply.</p>
-        <div class="social" id="c_social" data-list="contact.social">
-          <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">Discord</a>
-        </div>
+        <div class="social" id="c_social" data-list="contact.social"></div>
       </div>
       <ul id="c_list">
         <li>Bangladesh</li>
@@ -336,13 +251,11 @@ function render(d){
   var gs=$("gallery");if(gs)gs.style.display=((d.gallery||[]).length||edit)?"":"none";
   set("h_tag",e(h.tag));set("h_title",br(h.title));set("h_text",e(h.text));
   set("h_stats",map(h.stats,function(x,i){var b="hero.stats."+i;return"<div"+I(b)+"><b"+P(b+".n")+">"+e(x.n)+"</b><span"+P(b+".l")+">"+e(x.l)+"</span></div>"}));
-  set("r_ach",map(d.results,function(x,i){var b="results."+i;return'<div'+(x.top?' class="top"':'')+I(b,' data-flag="top"')+'><b'+P(b+".big")+'>'+e(x.big)+'</b><span'+P(b+".text")+'>'+e(x.text)+'</span></div>'}));
-  set("r_teams",map(d.teams,function(x,i){var b="teams."+i;return"<span"+I(b)+"><b"+P(b+".name")+">"+e(x.name)+"</b><em"+P(b+".tag")+">"+e(x.tag)+"</em></span>"}));
-  set("r_spec",map(d.services,function(x,i){var b="services."+i;return"<div"+I(b)+"><h3"+P(b+".title")+">"+e(x.title)+"</h3><p"+P(b+".text")+">"+e(x.text)+"</p></div>"}));
+  set("r_ach",map(d.results,function(x,i){var b="results."+i;return'<div'+(x.top?' class="top"':'')+I(b,' data-flag="top"')+'><span><span'+P(b+".text")+'>'+e(x.text)+'</span> <b'+P(b+".big")+'>'+e(x.big)+'</b></span></div>'}));
+  set("r_teams",map(d.teams,function(x,i){var b="teams."+i;return"<span"+I(b)+'><span class="tl" data-img="'+b+'.logo">'+img(x.logo,x.name)+"</span><b"+P(b+".name")+">"+e(x.name)+"</b><em"+P(b+".tag")+">"+e(x.tag)+"</em></span>"}));
+  set("r_spec",map(d.services,function(x,i){var b="services."+i;return"<div"+I(b)+"><div><h3"+P(b+".title")+">"+e(x.title)+"</h3><p"+P(b+".text")+">"+e(x.text)+"</p></div></div>"}));
   set("r_plans",map(d.plans,function(p,i){var b="plans."+i;return'<div class="plan'+(p.popular?' pop':'')+'"'+I(b,' data-flag="popular"')+'><h3'+P(b+".name")+'>'+e(p.name)+'</h3><div class="for"'+P(b+".for")+'>'+e(p.for)+'</div><div class="price"><span'+P(b+".price")+'>'+e(p.price)+'</span> <small'+P(b+".unit")+'>'+e(p.unit)+'</small></div><ul data-list="'+b+'.features">'+map(p.features,function(f,j){var q=b+".features."+j;return'<li'+I(q)+P(q)+'>'+e(f)+'</li>'})+'</ul><a class="btn'+(p.popular?'':' ghost')+'"'+P(b+".button")+' href="'+wa("I want the "+p.name+" plan")+'" target="_blank" rel="noopener">'+e(p.button||"Choose this plan")+'</a></div>'}));
   set("shopGrid",map(d.products,function(p,i){var b="products."+i,free=Number(p.price)===0;return'<article class="item"'+I(b)+'><div class="cover'+(p.image?' ci':'')+'" data-img="'+b+'.image">'+(p.image?img(p.image,p.name):e(p.name))+'</div><div class="body"><h3'+P(b+".name")+'>'+e(p.name)+'</h3><div class="p"><b'+P(b+".price")+' data-num>'+(free?"Free":"৳"+e(p.price))+'</b><s'+P(b+".old")+' data-num>৳'+e(p.old)+'</s></div><a class="btn" href="'+wa("I want to get: "+p.name)+'" target="_blank" rel="noopener">'+(free?"Get it free":"Buy now")+'</a></div></article>'}));
-  set("r_quotes",map(d.reviews,function(x,i){var b="reviews."+i;return"<blockquote"+I(b)+">“<span"+P(b+".text")+">"+e(x.text)+"</span>”<cite"+P(b+".who")+">"+e(x.who)+"</cite></blockquote>"}));
-  set("r_faq",map(d.faq,function(x,i){var b="faq."+i;return"<details"+I(b)+"><summary><span"+P(b+".q")+">"+e(x.q)+"</span></summary><p"+P(b+".a")+">"+e(x.a)+"</p></details>"}));
   var c=d.contact;
   set("c_list","<li"+P("contact.location")+">"+e(c.location)+'</li><li><a href="tel:+'+e(c.wa)+'"'+P("contact.phone")+'>'+e(c.phone)+'</a></li><li><a href="mailto:'+e(c.email)+'"'+P("contact.email")+'>'+e(c.email)+'</a></li><li><a class="btn" data-link="contact.wa" href="'+wa("")+'" target="_blank" rel="noopener">Chat on WhatsApp</a></li>');
   set("c_social",map(c.social,function(x,i){var b="contact.social."+i;return'<a'+I(b,' data-link="'+b+'.url"')+' href="'+e(x.url)+'" target="_blank" rel="noopener"><span'+P(b+".name")+'>'+e(x.name)+'</span></a>'}));
@@ -351,6 +264,10 @@ function render(d){
   document.querySelectorAll('[data-p^="text."]').forEach(function(n){var k=n.getAttribute("data-p").slice(5);if(T[k]!=null)n.textContent=T[k]});
 }
 window.renderSite=render;
+document.querySelectorAll(".cb").forEach(function(b){b.onclick=function(){
+  var t=b.closest(".car").querySelector(".track"),w=t.firstElementChild?t.firstElementChild.offsetWidth+14:260;
+  t.scrollBy({left:Number(b.dataset.d)*w,behavior:"smooth"});
+}});
 if(location.search.indexOf("edit=1")<0)fetch("content.json?v="+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){});
 })();
 </script>
