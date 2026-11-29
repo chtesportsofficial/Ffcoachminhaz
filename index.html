@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=900">
 <title>FF Coach Minhaz – Free Fire esports coach</title>
 <meta name="description" content="Professional Free Fire esports coaching: strategy, rotations, fight plans and team management.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,26 +16,28 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;font-size:17px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;font-size:19px}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 section{padding:52px 0}
 h1,h2,h3{font-family:var(--head);line-height:1.05;font-weight:800}
 h2{font-size:clamp(32px,6vw,46px);margin-bottom:10px}
-h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--orange);margin-top:10px}
-.lead{color:var(--muted);max-width:60ch;margin-bottom:24px}
-.btn{display:inline-block;background:var(--orange);color:#1a0d00;font-weight:600;padding:13px 24px;border-radius:10px;border:0;cursor:pointer;font-size:16px;font-family:var(--body)}
+.bar{display:block;width:44px;height:4px;border-radius:2px;background:var(--orange);margin:0 0 24px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:14px}
+.btn{display:inline-block;background:var(--orange);color:#1a0d00;font-weight:600;padding:13px 24px;border-radius:10px;border:0;cursor:pointer;font-size:18px;font-family:var(--body)}
 .btn.ghost{background:transparent;color:var(--text);border:1.5px solid #2a3858}
 .btn:hover{filter:brightness(1.1)}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.5px}
 .brand b{color:var(--orange)}
+.bt{display:flex;flex-direction:column;line-height:1.15}
+.bt small{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.2px}
 .logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
-.links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.links{display:flex;gap:26px;font-size:17px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 @media(max-width:760px){.links{display:none}}
 
@@ -48,33 +50,45 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
 .stats{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;max-width:520px}
 .stats div b{display:block;font-family:var(--head);font-size:34px}
-.stats div span{color:var(--muted);font-size:14px}
-.hphoto{margin-top:30px;max-width:340px}
+.stats div span{color:var(--muted);font-size:16px}
+.hphoto{margin-top:30px;max-width:340px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 28%,rgba(255,138,31,.30),transparent 62%),linear-gradient(180deg,#16254f,#0a1226)}
 .hphoto:empty{display:none}
-.hphoto img{width:100%;display:block;border-radius:18px}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.about{max-width:520px;margin:0 0 26px;padding-left:14px;border-left:3px solid var(--orange);font-size:19px}
 @media(min-width:860px){.hphoto{position:absolute;right:0;top:50%;translate:0 -50%;width:340px;margin:0}}
 
 /* achievements: simple list */
 .ach{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.ach>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);text-transform:uppercase;font-size:15px;letter-spacing:.2px;color:var(--muted);line-height:1.35}
+.ach>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);text-transform:uppercase;font-size:17px;letter-spacing:.2px;color:var(--muted);line-height:1.35}
 .ach>div::before{content:"🏆";flex:none}
 .ach b{color:var(--orange);font-weight:600}
 .ach .top{color:var(--text)}
 
 /* teams */
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips>span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px}
-.chips b{font-weight:500}
-.chips em{font-style:normal;color:var(--muted);font-size:13px}
-.tl img{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block}
-.tl:empty{display:none}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.team{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tl{width:88px;height:88px;border-radius:50%;overflow:hidden;background:#0a1226;border:2px solid #22304f;display:grid;place-items:center;margin-bottom:4px}
+.tl img{width:100%;height:100%;object-fit:cover;display:block}
+.tl .ini{font:800 30px var(--head);color:var(--orange);font-style:normal}
+.team b{font-size:17px;font-weight:600;line-height:1.2}
+.team em{font-style:normal;color:var(--muted);font-size:15px}
+
+/* featured */
+.feat{display:flex;gap:26px;align-items:center;background:linear-gradient(120deg,#0f2a22,var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px}
+.fl{flex:none;width:150px;height:150px;border-radius:16px;overflow:hidden;background:#0a1226}
+.fl img{width:100%;height:100%;object-fit:cover;display:block}
+.fl:empty{display:none}
+.feat small{color:var(--muted);font-size:15px;text-transform:uppercase;letter-spacing:.6px}
+.feat h3{font-size:36px;margin:6px 0 4px}
+.feat p{color:var(--muted)}
+.res>div::before{content:"✏️"}
 
 /* speciality: simple ticked list */
 .svc{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .svc>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .svc>div::before{content:"✓";color:var(--orange);font-weight:700;flex:none}
-.svc h3{font-family:var(--body);font-size:16px;font-weight:600;line-height:1.35}
-.svc p{color:var(--muted);font-size:14px;margin-top:1px}
+.svc h3{font-family:var(--body);font-size:18px;font-weight:600;line-height:1.35}
+.svc p{color:var(--muted);font-size:16px;margin-top:1px}
 .svc p:empty{display:none}
 
 /* swipe rows */
@@ -91,11 +105,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .plan.pop{border:2px solid var(--orange);position:relative}
 .plan.pop::before{content:"Most chosen";position:absolute;top:-13px;left:20px;background:var(--orange);color:#1a0d00;font-size:13px;font-weight:600;padding:2px 12px;border-radius:999px}
 .plan h3{font-size:30px}
-.plan .for{color:var(--muted);font-size:14px;margin-bottom:10px}
+.plan .for{color:var(--muted);font-size:16px;margin-bottom:10px}
 .price{font-family:var(--head);font-size:40px;font-weight:800;margin-bottom:12px}
 .price small{font-family:var(--body);font-size:15px;color:var(--muted);font-weight:400}
 .plan ul{list-style:none;margin-bottom:20px;flex:1}
-.plan li{padding:5px 0 5px 24px;position:relative;font-size:15px;color:var(--muted)}
+.plan li{padding:5px 0 5px 24px;position:relative;font-size:17px;color:var(--muted)}
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
 .plan .btn{text-align:center}
 
@@ -110,7 +124,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .item h3{font-size:20px;line-height:1.15}
 .item .p{margin-top:auto;display:flex;align-items:baseline;gap:8px}
 .item .p b{font-family:var(--head);font-size:26px}
-.item .p s{color:var(--muted);font-size:14px}
+.item .p s{color:var(--muted);font-size:16px}
 .item .btn{padding:10px;text-align:center;font-size:15px}
 
 /* gallery */
@@ -125,9 +139,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .contact p{color:var(--muted)}
 .contact ul{list-style:none;display:grid;gap:10px;align-content:start}
 .social{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.social a{border:1px solid #2a3858;border-radius:8px;padding:6px 14px;font-size:14px}
+.social a{border:1px solid #2a3858;border-radius:8px;padding:6px 14px;font-size:16px}
 .social a:hover{border-color:var(--orange)}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90px}
+footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90px}
 .wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#04200f;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 </style>
 </head>
@@ -135,7 +149,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="logo" id="logo" data-img="site.logo"></span>FF Coach <b>Minhaz</b></a>
+    <a class="brand" href="#top"><span class="logo" id="logo" data-img="site.logo"></span><span class="bt"><span class="nm">FF Coach <b>Minhaz</b></span><small id="h_tag" data-p="hero.tag">Professional Free Fire esports coach</small></span></a>
     <nav class="links" aria-label="Main">
       <a href="#results">Achievements</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
     </nav>
@@ -146,13 +160,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <small id="h_tag" data-p="hero.tag">Professional Free Fire esports coach</small>
     <h1 id="h_title" data-p="hero.title">Win the zone.<br>Win the match.</h1>
     <p id="h_text" data-p="hero.text">Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. Coaching since 2025.</p>
     <div class="cta">
       <a class="btn" href="#plans">Book a session</a>
       <a class="btn ghost" href="#shop">Browse guides</a>
     </div>
+    <p class="about" data-p="text.about">I'm FF Coach Minhaz, a professional Free Fire esports coach. I am contributing to improve the competition since 2025.</p>
     <div class="stats" id="h_stats" data-list="hero.stats"></div>
     <div class="hphoto" id="h_img" data-img="hero.image"></div>
   </div>
@@ -162,6 +176,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
   <div class="wrap">
     <h2 data-p="text.res_h">Achievements</h2>
     <p class="lead" data-p="text.res_l">Experienced in national and international tournaments</p>
+    <i class="bar"></i>
     <div class="ach" id="r_ach" data-list="results"></div>
   </div>
 </section>
@@ -169,7 +184,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
 <section id="experience" style="padding-top:0">
   <div class="wrap">
     <h2 data-p="text.team_h">Teams worked with</h2>
-    <div class="chips" id="r_teams" data-list="teams" style="margin-top:20px"></div>
+    <i class="bar"></i>
+    <div class="teams" id="r_teams" data-list="teams"></div>
   </div>
 </section>
 
@@ -177,7 +193,31 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
   <div class="wrap">
     <h2 data-p="text.svc_h">What I coach</h2>
     <p class="lead" data-p="text.svc_l">Every plan is built around your team's role setup and your weak points.</p>
+    <i class="bar"></i>
     <div class="svc" id="r_spec" data-list="services"></div>
+  </div>
+</section>
+
+<section id="featured" style="padding-top:0">
+  <div class="wrap">
+    <div class="feat">
+      <span class="fl" id="featl" data-img="site.feat"></span>
+      <div>
+        <small data-p="text.feat_k">Athletes, leadership &amp; management experience</small>
+        <h3 data-p="text.feat_n">BD Champs Officials</h3>
+        <p data-p="text.feat_r">Founder, leader &amp; all-rounder IGL</p>
+        <p data-p="text.feat_p">Jan 2022 – Jan 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <h2 data-p="text.rsc_h">Resources</h2>
+    <p class="lead" data-p="text.rsc_l">Evolved in fundamentals</p>
+    <i class="bar"></i>
+    <div class="svc res" id="r_res" data-list="resources"></div>
   </div>
 </section>
 
@@ -185,6 +225,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
   <div class="wrap">
     <h2 data-p="text.plan_h">Coaching plans</h2>
     <p class="lead" data-p="text.plan_l">Pick the plan that matches where your team is today. Swipe to see all.</p>
+    <i class="bar"></i>
     <div class="car">
       <div class="cbar"><button class="cb" data-d="-1" aria-label="Previous">‹</button><button class="cb" data-d="1" aria-label="Next">›</button></div>
       <div class="track" id="r_plans" data-list="plans"></div>
@@ -196,6 +237,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
   <div class="wrap">
     <h2 data-p="text.shop_h">Guides and maps</h2>
     <p class="lead" data-p="text.shop_l">PDF guides and HD info maps. Pay and receive on WhatsApp.</p>
+    <i class="bar"></i>
     <div class="car">
       <div class="cbar"><button class="cb" data-d="-1" aria-label="Previous">‹</button><button class="cb" data-d="1" aria-label="Next">›</button></div>
       <div class="track" id="shopGrid" data-list="products"></div>
@@ -207,6 +249,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 90p
   <div class="wrap">
     <h2 data-p="text.gal_h">Memories</h2>
     <p class="lead" data-p="text.gal_l">Moments from tournaments and bootcamps.</p>
+    <i class="bar"></i>
     <div class="gal" id="r_gal" data-list="gallery"></div>
   </div>
 </section>
@@ -241,6 +284,8 @@ function br(s){return e(s).replace(/\n/g,"<br>")}
 function set(id,h){var n=$(id);if(n&&h!=null)n.innerHTML=h}
 function map(a,f){return(a||[]).map(f).join("")}
 function img(s,a){return s?'<img src="'+e(s)+'" alt="'+e(a||"")+'">':""}
+var DEFRES=["Info maps","Time maps","Zig zag rotations","Fight strategies","Regional meta","Formations","CS strategies","Loadouts"].map(function(t){return{title:t}});
+function ini(n){return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
 function P(p){return' data-p="'+p+'"'}
 function I(p,x){return' data-item="'+p+'"'+(x||"")}
 function render(d){
@@ -252,7 +297,9 @@ function render(d){
   set("h_tag",e(h.tag));set("h_title",br(h.title));set("h_text",e(h.text));
   set("h_stats",map(h.stats,function(x,i){var b="hero.stats."+i;return"<div"+I(b)+"><b"+P(b+".n")+">"+e(x.n)+"</b><span"+P(b+".l")+">"+e(x.l)+"</span></div>"}));
   set("r_ach",map(d.results,function(x,i){var b="results."+i;return'<div'+(x.top?' class="top"':'')+I(b,' data-flag="top"')+'><span><span'+P(b+".text")+'>'+e(x.text)+'</span> <b'+P(b+".big")+'>'+e(x.big)+'</b></span></div>'}));
-  set("r_teams",map(d.teams,function(x,i){var b="teams."+i;return"<span"+I(b)+'><span class="tl" data-img="'+b+'.logo">'+img(x.logo,x.name)+"</span><b"+P(b+".name")+">"+e(x.name)+"</b><em"+P(b+".tag")+">"+e(x.tag)+"</em></span>"}));
+  set("r_teams",map(d.teams,function(x,i){var b="teams."+i;return"<div class=\"team\""+I(b)+'><span class="tl" data-img="'+b+'.logo">'+(x.logo?img(x.logo,x.name):'<i class="ini">'+e(ini(x.name))+'</i>')+"</span><b"+P(b+".name")+">"+e(x.name)+"</b><em"+P(b+".tag")+">"+e(x.tag)+"</em></div>"}));
+  set("featl",img(d.site&&d.site.feat,""));
+  set("r_res",map(d.resources||DEFRES,function(x,i){var b="resources."+i;return"<div"+I(b)+"><div><h3"+P(b+".title")+">"+e(x.title)+"</h3></div></div>"}));
   set("r_spec",map(d.services,function(x,i){var b="services."+i;return"<div"+I(b)+"><div><h3"+P(b+".title")+">"+e(x.title)+"</h3><p"+P(b+".text")+">"+e(x.text)+"</p></div></div>"}));
   set("r_plans",map(d.plans,function(p,i){var b="plans."+i;return'<div class="plan'+(p.popular?' pop':'')+'"'+I(b,' data-flag="popular"')+'><h3'+P(b+".name")+'>'+e(p.name)+'</h3><div class="for"'+P(b+".for")+'>'+e(p.for)+'</div><div class="price"><span'+P(b+".price")+'>'+e(p.price)+'</span> <small'+P(b+".unit")+'>'+e(p.unit)+'</small></div><ul data-list="'+b+'.features">'+map(p.features,function(f,j){var q=b+".features."+j;return'<li'+I(q)+P(q)+'>'+e(f)+'</li>'})+'</ul><a class="btn'+(p.popular?'':' ghost')+'"'+P(b+".button")+' href="'+wa("I want the "+p.name+" plan")+'" target="_blank" rel="noopener">'+e(p.button||"Choose this plan")+'</a></div>'}));
   set("shopGrid",map(d.products,function(p,i){var b="products."+i,free=Number(p.price)===0;return'<article class="item"'+I(b)+'><div class="cover'+(p.image?' ci':'')+'" data-img="'+b+'.image">'+(p.image?img(p.image,p.name):e(p.name))+'</div><div class="body"><h3'+P(b+".name")+'>'+e(p.name)+'</h3><div class="p"><b'+P(b+".price")+' data-num>'+(free?"Free":"৳"+e(p.price))+'</b><s'+P(b+".old")+' data-num>৳'+e(p.old)+'</s></div><a class="btn" href="'+wa("I want to get: "+p.name)+'" target="_blank" rel="noopener">'+(free?"Get it free":"Buy now")+'</a></div></article>'}));
