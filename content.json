@@ -2,7 +2,7 @@
   "hero": {
     "tag": "Professional Free Fire esports coach",
     "title": "Win the zone.\nWin the match.",
-    "text": "Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. Coaching since 2025.",
+    "text": "Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. ",
     "stats": [
       {
         "n": "",
@@ -132,7 +132,7 @@
     },
     {
       "title": "",
-      "text": "Fight Stratagy Development."
+      "text": "Fight Strategy Development."
     },
     {
       "title": "",
@@ -140,11 +140,11 @@
     },
     {
       "title": "",
-      "text": "Presure Creation & Handling."
+      "text": "Pressure Creation & Handling."
     },
     {
       "title": "",
-      "text": "Cordination & Combination."
+      "text": "Coordination & Combination."
     },
     {
       "title": "",
@@ -160,11 +160,11 @@
     },
     {
       "title": "",
-      "text": "Firepower & Spotting Increse."
+      "text": "Firepower & Spotting Increase."
     },
     {
       "title": "",
-      "text": "Thirdpary Engage, Handle & Prediction."
+      "text": "Third-party Engage, Handle & Prediction."
     },
     {
       "title": "",
@@ -430,6 +430,26 @@
     },
     {
       "image": "images/1795935522856.webp"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Bengali",
+      "speak": 100,
+      "write": 95,
+      "read": 100
+    },
+    {
+      "name": "Hindi",
+      "speak": 65,
+      "write": 0,
+      "read": 0
+    },
+    {
+      "name": "English",
+      "speak": 50,
+      "write": 75,
+      "read": 90
     }
   ]
 }
