@@ -370,7 +370,8 @@
     "foot": "© FF Coach Minhaz. All rights reserved."
   },
   "site": {
-    "logo": "images/1795932198028.webp"
+    "logo": "images/1795932198028.webp",
+    "feat": "images/1795935401295.webp"
   },
   "resources": [
     {
@@ -396,6 +397,32 @@
     },
     {
       "title": "Loadouts"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "images/1795935490946.webp"
+    },
+    {
+      "image": "images/1795935497417.webp"
+    },
+    {
+      "image": "images/1795935501560.webp"
+    },
+    {
+      "image": "images/1795935504561.webp"
+    },
+    {
+      "image": "images/1795935507534.webp"
+    },
+    {
+      "image": "images/1795935512361.webp"
+    },
+    {
+      "image": "images/1795935519152.webp"
+    },
+    {
+      "image": "images/1795935522856.webp"
     }
   ]
 }
