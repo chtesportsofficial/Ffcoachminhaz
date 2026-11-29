@@ -49,7 +49,9 @@ var $=function(i){return document.getElementById(i)};
 var cfg=null,data=null,sha=null,dirty=false,sel=null,fr=$("fr"),PATH="content.json";
 var previews={};
 var DEFRES=["Info maps","Time maps","Zig zag rotations","Fight strategies","Regional meta","Formations","CS strategies","Loadouts"].map(function(t){return{title:t}});
+var DEFLANG=[{name:"Bengali",speak:100,write:95,read:100},{name:"Hindi",speak:65,write:0,read:0},{name:"English",speak:50,write:75,read:90}];
 var BLANK={
+ languages:{name:"Language",speak:50,write:50,read:50},
  resources:{title:"New resource"},
  gallery:{image:""},
  results:{big:"New",text:"Tournament name",top:false},
@@ -63,7 +65,7 @@ var BLANK={
  stats:{n:"0",l:"Label"},
  features:"New feature"
 };
-var LABEL={resources:"resource",gallery:"photo",results:"result",teams:"team",services:"service",plans:"plan",products:"product",reviews:"review",faq:"question",social:"link",stats:"stat",features:"feature"};
+var LABEL={languages:"language",resources:"resource",gallery:"photo",results:"result",teams:"team",services:"service",plans:"plan",products:"product",reviews:"review",faq:"question",social:"link",stats:"stat",features:"feature"};
 
 function get(p){return p.split(".").reduce(function(o,k){return o==null?o:o[k]},data)}
 function set(p,v){var a=p.split("."),o=data;for(var i=0;i<a.length-1;i++){if(o[a[i]]==null)o[a[i]]=isNaN(a[i+1])?{}:[];o=o[a[i]]}o[a[a.length-1]]=v}
@@ -110,6 +112,7 @@ function D(){return fr.contentDocument}
 function startEdit(){
   var w=fr.contentWindow,d=D();
   if(!data.resources)data.resources=JSON.parse(JSON.stringify(DEFRES));
+  if(!data.languages)data.languages=JSON.parse(JSON.stringify(DEFLANG));
   w.renderSite(data);
   if(!d.__ed){d.__ed=1;wire(d)}
   enable();
@@ -248,13 +251,14 @@ function wire(d){
     var n=e.target.closest&&e.target.closest("[data-p]");if(!n)return;
     var p=n.dataset.p,v=n.innerText.replace(/\n+$/,"");
     if(n.hasAttribute("data-num"))v=Number(v.replace(/[^\d.]/g,""))||0;
+    if(n.hasAttribute("data-pct")){v=Math.min(100,v);n.parentNode.querySelector("s").style.width=v+"%"}
     set(p,v);touch();
     if(/^products\.\d+\.name$/.test(p)){var c=n.closest("[data-item]").querySelector(".cover");if(c&&!c.querySelector("img"))c.textContent=v}
   });
   d.addEventListener("focusin",function(e){var n=e.target;if(n.hasAttribute&&n.hasAttribute("data-num"))n.textContent=get(n.dataset.p)});
   d.addEventListener("focusout",function(e){
     var n=e.target;
-    if(n.hasAttribute&&n.hasAttribute("data-num")){var v=get(n.dataset.p);n.textContent=(n.tagName=="B"&&Number(v)===0)?"Free":"৳"+v}
+    if(n.hasAttribute&&n.hasAttribute("data-num")){var v=get(n.dataset.p);n.textContent=n.hasAttribute("data-pct")?v+"%":(n.tagName=="B"&&Number(v)===0)?"Free":"৳"+v}
   });
   d.addEventListener("keydown",function(e){
     var n=e.target;
