@@ -108,11 +108,13 @@
     },
     {
       "name": "Hail Cursed",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795935860992.webp"
     },
     {
       "name": "BD Champs Officials",
-      "tag": "Founder & IGL"
+      "tag": "Founder & IGL",
+      "logo": "images/1795935856125.webp"
     }
   ],
   "services": [
