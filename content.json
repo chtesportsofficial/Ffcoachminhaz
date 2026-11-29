@@ -63,15 +63,18 @@
   "teams": [
     {
       "name": "Noxious Blaze",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795931330610.webp"
     },
     {
       "name": "T4B Officials",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795931362753.webp"
     },
     {
       "name": "Team DK",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795931406524.webp"
     },
     {
       "name": "Team Xoast Esports",
