@@ -20,7 +20,23 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-section{padding:52px 0}
+section{padding:46px 0}
+main>section:nth-of-type(even){background:#0a101f}
+/* scroll animation */
+.rv{opacity:0;transform:translateY(50px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.ach>.rv,.svc>.rv{transform:translateX(-50px)}
+.team.rv,.lang.rv{transform:translateY(30px) scale(.85)}
+.rv.rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.editing) .hero .wrap>*{animation:up .8s ease both}
+  html:not(.editing) .hero .wrap>:nth-child(2){animation-delay:.15s}
+  html:not(.editing) .hero .wrap>:nth-child(3){animation-delay:.3s}
+  html:not(.editing) .hero .wrap>:nth-child(4){animation-delay:.45s}
+  html:not(.editing) .hero .wrap>:nth-child(n+5){animation-delay:.6s}
+}
+.sk i s{transition:width 1s ease .35s}
+.lang.rv:not(.in) .sk i s{width:0!important}
 h1,h2,h3{font-family:var(--head);line-height:1.05;font-weight:800}
 h2{font-size:clamp(32px,6vw,46px);margin-bottom:10px}
 .bar{display:block;width:44px;height:4px;border-radius:2px;background:var(--orange);margin:0 0 24px}
@@ -202,7 +218,7 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90p
   </div>
 </section>
 
-<section id="experience" style="padding-top:0">
+<section id="experience">
   <div class="wrap">
     <h2 data-p="text.team_h">Teams worked with</h2>
     <i class="bar"></i>
@@ -210,17 +226,10 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90p
   </div>
 </section>
 
-<section id="services">
+<section id="featured">
   <div class="wrap">
-    <h2 data-p="text.svc_h">What I coach</h2>
-    <p class="lead" data-p="text.svc_l">Every plan is built around your team's role setup and your weak points.</p>
+    <h2 data-p="text.feat_h">Leadership experience</h2>
     <i class="bar"></i>
-    <div class="svc" id="r_spec" data-list="services"></div>
-  </div>
-</section>
-
-<section id="featured" style="padding-top:0">
-  <div class="wrap">
     <div class="feat">
       <span class="fl" id="featl" data-img="site.feat"></span>
       <div>
@@ -233,21 +242,21 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90p
   </div>
 </section>
 
+<section id="services">
+  <div class="wrap">
+    <h2 data-p="text.svc_h">What I coach</h2>
+    <p class="lead" data-p="text.svc_l">Every plan is built around your team's role setup and your weak points.</p>
+    <i class="bar"></i>
+    <div class="svc" id="r_spec" data-list="services"></div>
+  </div>
+</section>
+
 <section id="resources">
   <div class="wrap">
     <h2 data-p="text.rsc_h">Resources</h2>
     <p class="lead" data-p="text.rsc_l">Evolved in fundamentals</p>
     <i class="bar"></i>
     <div class="svc res" id="r_res" data-list="resources"></div>
-  </div>
-</section>
-
-<section id="languages" style="padding-top:0">
-  <div class="wrap">
-    <h2 data-p="text.lang_h">Language proficiency</h2>
-    <p class="lead" data-p="text.lang_l">Communication skills in multiple languages.</p>
-    <i class="bar"></i>
-    <div class="langs" id="r_lang" data-list="languages"></div>
   </div>
 </section>
 
@@ -263,7 +272,7 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90p
   </div>
 </section>
 
-<section id="shop" style="padding-top:20px">
+<section id="shop">
   <div class="wrap">
     <h2 data-p="text.shop_h">Guides and maps</h2>
     <p class="lead" data-p="text.shop_l">PDF guides and HD info maps. Pay and receive on WhatsApp.</p>
@@ -275,7 +284,7 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90p
   </div>
 </section>
 
-<section id="gallery" style="padding-top:0">
+<section id="gallery">
   <div class="wrap">
     <h2 data-p="text.gal_h">Memories</h2>
     <p class="lead" data-p="text.gal_l">Moments from tournaments and bootcamps.</p>
@@ -287,7 +296,16 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:26px 20px 90p
   </div>
 </section>
 
-<section id="contact" style="padding-top:0">
+<section id="languages">
+  <div class="wrap">
+    <h2 data-p="text.lang_h">Language proficiency</h2>
+    <p class="lead" data-p="text.lang_l">Communication skills in multiple languages.</p>
+    <i class="bar"></i>
+    <div class="langs" id="r_lang" data-list="languages"></div>
+  </div>
+</section>
+
+<section id="contact">
   <div class="wrap">
     <div class="contact">
       <div>
@@ -343,7 +361,16 @@ function gallery(list,edit){
 function ini(n){return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
 function P(p){return' data-p="'+p+'"'}
 function I(p,x){return' data-item="'+p+'"'+(x||"")}
+var FIX={stratagy:"Strategy",presure:"Pressure",cordination:"Coordination",increse:"Increase",thirdpary:"Third-party"};
+function spell(o){
+  for(var k in o){
+    var v=o[k];
+    if(v&&typeof v==="object")spell(v);
+    else if(typeof v==="string"&&!/^(image|logo|url|feat|email)$/.test(k))o[k]=v.replace(/\b(stratagy|presure|cordination|increse|thirdpary)\b/gi,function(w){var r=FIX[w.toLowerCase()];return w===w.toUpperCase()?r.toUpperCase():r});
+  }
+}
 function render(d){
+  spell(d);
   var wa=function(m){return"https://wa.me/"+d.contact.wa+(m?"?text="+encodeURIComponent(m):"")};
   var h=d.hero,edit=location.search.indexOf("edit=1")>-1;
   set("h_img",img(h.image,""));set("logo",img(d.site&&d.site.logo,""));
@@ -372,11 +399,26 @@ function render(d){
   document.querySelectorAll('[data-p^="text."]').forEach(function(n){var k=n.getAttribute("data-p").slice(5);if(T[k]!=null)n.textContent=T[k]});
 }
 window.renderSite=render;
+function reveal(){
+  if(!window.IntersectionObserver||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var io=new IntersectionObserver(function(list){
+    var k=0;
+    list.forEach(function(x){
+      if(!x.isIntersecting)return;
+      var n=x.target,wait=Math.min(k++,10)*110;io.unobserve(n);
+      setTimeout(function(){
+        n.classList.add("in");
+        setTimeout(function(){n.classList.remove("rv","in")},1800);
+      },wait);
+    });
+  },{rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll("main>section:not(.hero) h2,main>section:not(.hero) .lead,.bar,.ach>div,.team,.feat,.svc>div,.car,.gbox,.lang,.contact").forEach(function(n){n.classList.add("rv");io.observe(n)});
+}
 document.querySelectorAll(".cb").forEach(function(b){b.onclick=function(){
   var t=b.closest(".car").querySelector(".track"),w=t.firstElementChild?t.firstElementChild.offsetWidth+14:260;
   t.scrollBy({left:Number(b.dataset.d)*w,behavior:"smooth"});
 }});
-if(location.search.indexOf("edit=1")<0)fetch("content.json?v="+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){});
+if(location.search.indexOf("edit=1")<0)fetch("content.json?v="+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){}).then(reveal);
 })();
 </script>
 </body>
