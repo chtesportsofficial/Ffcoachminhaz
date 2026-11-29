@@ -71,19 +71,23 @@
     },
     {
       "name": "Team Xoast Esports",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795935719663.webp"
     },
     {
       "name": "Perfect Rulers",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795935726381.webp"
     },
     {
       "name": "Royal Tiger",
-      "tag": "USA"
+      "tag": "USA",
+      "logo": "images/1795935730534.webp"
     },
     {
       "name": "Max Esports",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795935733940.webp"
     },
     {
       "name": "Black Bulls Esports",
@@ -91,7 +95,8 @@
     },
     {
       "name": "Team Error Unit",
-      "tag": "BD"
+      "tag": "BD",
+      "logo": "images/1795935763479.webp"
     },
     {
       "name": "Wargod Esports",
