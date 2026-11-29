@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .hero{padding:52px 0 60px;background:linear-gradient(180deg,#0b1326,var(--bg))}
 .hero .wrap{position:relative}
 .hero small{color:var(--orange);font-weight:600;font-size:16px}
-.hero h1{font-size:clamp(52px,12vw,104px);margin:8px 0 14px}
+.hero h1{font-size:clamp(44px,10vw,72px);margin:4px 0 14px}
 .hero p{color:var(--muted);max-width:44ch;margin-bottom:26px;font-size:19px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
 .stats{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;max-width:520px}
@@ -55,7 +55,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 .hphoto:empty{display:none}
 .hphoto img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .about{max-width:520px;margin:0 0 26px;padding-left:14px;border-left:3px solid var(--orange);font-size:19px}
-@media(min-width:860px){.hphoto{position:absolute;right:0;top:50%;translate:0 -50%;width:340px;margin:0}}
+@media(min-width:860px){.hero .wrap>*:not(.hphoto){max-width:calc(100% - 380px)}.hphoto{position:absolute;right:0;top:50%;translate:0 -50%;width:340px;margin:0}}
 
 /* achievements: simple list */
 .ach{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
