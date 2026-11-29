@@ -65,6 +65,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-fi
 /* experience */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:15px}
+.chips b{font-weight:400}
 .chips em{font-style:normal;color:var(--muted);margin-left:6px;font-size:13px}
 
 /* speciality */
@@ -122,13 +123,24 @@ details p{color:var(--muted);margin-top:10px;font-size:15px}
 .social a:hover{border-color:var(--orange)}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90px}
 .wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#04200f;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
+.logo:empty,.hphoto:empty,.gal .g:empty{display:none}
+.hphoto{margin-top:30px;max-width:360px}
+.hphoto img{width:100%;display:block;border-radius:18px;border:1px solid var(--line)}
+@media(min-width:860px){.hphoto{position:absolute;right:0;top:50%;translate:0 -50%;width:340px;margin:0}}
+.cover.ci{padding:0;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:contain;display:block}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.gal .g{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">FF Coach <b>Minhaz</b></a>
+    <a class="brand" href="#top"><span class="logo" id="logo" data-img="site.logo"></span>FF Coach <b>Minhaz</b></a>
     <nav class="links" aria-label="Main">
       <a href="#results">Results</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#shop">Shop</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
@@ -140,26 +152,27 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 <section class="hero">
   <div class="zone" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <small id="h_tag">Professional Free Fire esports coach</small>
-    <h1 id="h_title">Win the zone.<br>Win the match.</h1>
-    <p id="h_text">Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. Coaching since 2025.</p>
+    <small id="h_tag" data-p="hero.tag">Professional Free Fire esports coach</small>
+    <h1 id="h_title" data-p="hero.title">Win the zone.<br>Win the match.</h1>
+    <p id="h_text" data-p="hero.text">Game plans, rotations and fight strategy for teams that want to qualify, climb and stay on top. Coaching since 2025.</p>
     <div class="cta">
       <a class="btn" href="#plans">Book a session</a>
       <a class="btn ghost" href="#shop">Browse guides</a>
     </div>
-    <div class="stats" id="h_stats">
+    <div class="stats" id="h_stats" data-list="hero.stats">
       <div><b>12</b><span>Teams coached</span></div>
       <div><b>#2</b><span>FFPL Season 2</span></div>
       <div><b>3</b><span>World Series finals</span></div>
     </div>
+    <div class="hphoto" id="h_img" data-img="hero.image"></div>
   </div>
 </section>
 
 <section id="results">
   <div class="wrap">
-    <h2>Tournament results</h2>
-    <p class="lead">National and international tournaments, coached from the sideline.</p>
-    <div class="ach" id="r_ach">
+    <h2 data-p="text.res_h">Tournament results</h2>
+    <p class="lead" data-p="text.res_l">National and international tournaments, coached from the sideline.</p>
+    <div class="ach" id="r_ach" data-list="results">
       <div class="top"><b>#2</b><span>Free Fire Pro League Season 2</span></div>
       <div class="top"><b>Finalist</b><span>Free Fire World Series BD Spring 2026</span></div>
       <div><b>Play-ins</b><span>Free Fire Asia Invitational Spring 2026</span></div>
@@ -174,9 +187,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 
 <section id="experience" style="padding-top:0">
   <div class="wrap">
-    <h2>Teams worked with</h2>
-    <p class="lead">Bangladesh, Pakistan and USA.</p>
-    <div class="chips" id="r_teams">
+    <h2 data-p="text.team_h">Teams worked with</h2>
+    <p class="lead" data-p="text.team_l">Bangladesh, Pakistan and USA.</p>
+    <div class="chips" id="r_teams" data-list="teams">
       <span>Noxious Blaze<em>BD</em></span><span>T4B Officials<em>BD</em></span><span>Team DK<em>BD</em></span>
       <span>Team Xoast Esports<em>BD</em></span><span>Perfect Rulers<em>BD</em></span><span>Royal Tiger<em>USA</em></span>
       <span>Max Esports<em>BD</em></span><span>Black Bulls Esports<em>PK</em></span><span>Team Error Unit<em>BD</em></span>
@@ -188,9 +201,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 
 <section id="services">
   <div class="wrap">
-    <h2>What I coach</h2>
-    <p class="lead">Every plan is built around your team's role setup and your weak points.</p>
-    <div class="spec" id="r_spec">
+    <h2 data-p="text.svc_h">What I coach</h2>
+    <p class="lead" data-p="text.svc_l">Every plan is built around your team's role setup and your weak points.</p>
+    <div class="spec" id="r_spec" data-list="services">
       <div><h3>Qualifiers</h3><p>In-game open qualify, FFC and round qualify preparation.</p></div>
       <div><h3>Game plan and points</h3><p>Point collection plans and tempo control for every match.</p></div>
       <div><h3>Meta and map reading</h3><p>Read the meta, counter it, and predict zones before they close.</p></div>
@@ -205,9 +218,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 
 <section id="plans">
   <div class="wrap">
-    <h2>Coaching plans</h2>
-    <p class="lead">Pick the plan that matches where your team is today.</p>
-    <div class="plans" id="r_plans">
+    <h2 data-p="text.plan_h">Coaching plans</h2>
+    <p class="lead" data-p="text.plan_l">Pick the plan that matches where your team is today.</p>
+    <div class="plans" id="r_plans" data-list="plans">
       <div class="plan">
         <h3>1-on-1</h3><div class="for">For players</div>
         <div class="price">৳200 <small>/ hour</small></div>
@@ -244,17 +257,25 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 
 <section id="shop">
   <div class="wrap">
-    <h2>Guides and maps</h2>
-    <p class="lead">PDF guides and HD info maps. Pay and receive on WhatsApp.</p>
-    <div class="shop" id="shopGrid"></div>
+    <h2 data-p="text.shop_h">Guides and maps</h2>
+    <p class="lead" data-p="text.shop_l">PDF guides and HD info maps. Pay and receive on WhatsApp.</p>
+    <div class="shop" id="shopGrid" data-list="products"></div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-p="text.gal_h">Memories</h2>
+    <p class="lead" data-p="text.gal_l">Moments from tournaments and bootcamps.</p>
+    <div class="gal" id="r_gal" data-list="gallery"></div>
   </div>
 </section>
 
 <section id="reviews" style="padding-top:0">
   <div class="wrap">
-    <h2>What teams say</h2>
-    <p class="lead">Replace these with real reviews and screenshots from clients.</p>
-    <div class="quotes" id="r_quotes">
+    <h2 data-p="text.rev_h">What teams say</h2>
+    <p class="lead" data-p="text.rev_l">Replace these with real reviews and screenshots from clients.</p>
+    <div class="quotes" id="r_quotes" data-list="reviews">
       <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
       <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
       <blockquote>“Write the client's review here.”<cite>Player name, Team</cite></blockquote>
@@ -264,9 +285,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 
 <section id="faq" style="padding-top:0">
   <div class="wrap">
-    <h2>Common questions</h2>
+    <h2 data-p="text.faq_h">Common questions</h2>
     <p class="lead">&nbsp;</p>
-    <div id="r_faq"><details><summary>Which languages do you coach in?</summary><p>Bengali, English and Hindi.</p></details>
+    <div id="r_faq" data-list="faq"><details><summary>Which languages do you coach in?</summary><p>Bengali, English and Hindi.</p></details>
     <details><summary>How do I book a session?</summary><p>Press any plan button. It opens WhatsApp with your plan already typed in.</p></details>
     <details><summary>Which plan should a new team choose?</summary><p>New team gives three weekly sessions and unlimited issue fixes. Move to Underdog when you need daily work.</p></details>
     <details><summary>How do I get the guides after paying?</summary><p>Send your payment details on WhatsApp and the PDF is sent to you directly.</p></details></div>
@@ -277,9 +298,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
   <div class="wrap">
     <div class="contact">
       <div>
-        <h2>Let's plan your next match</h2>
-        <p>Message on WhatsApp for the fastest reply.</p>
-        <div class="social" id="c_social">
+        <h2 data-p="text.con_h">Let's plan your next match</h2>
+        <p data-p="text.con_l">Message on WhatsApp for the fastest reply.</p>
+        <div class="social" id="c_social" data-list="contact.social">
           <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">Discord</a>
         </div>
       </div>
@@ -294,7 +315,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px 90p
 </section>
 </main>
 
-<footer>© 2026 FF Coach Minhaz. All rights reserved.</footer>
+<footer data-p="text.foot">© 2026 FF Coach Minhaz. All rights reserved.</footer>
 <a class="wa" id="wa_float" href="https://wa.me/8809658743996" target="_blank" rel="noopener">WhatsApp</a>
 
 <script>
@@ -304,24 +325,33 @@ function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"
 function br(s){return e(s).replace(/\n/g,"<br>")}
 function set(id,h){var n=$(id);if(n&&h!=null)n.innerHTML=h}
 function map(a,f){return(a||[]).map(f).join("")}
-fetch("content.json?v="+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){});
+function img(s,a){return s?'<img src="'+e(s)+'" alt="'+e(a||"")+'">':""}
+function P(p){return' data-p="'+p+'"'}
+function I(p,x){return' data-item="'+p+'"'+(x||"")}
 function render(d){
   var wa=function(m){return"https://wa.me/"+d.contact.wa+(m?"?text="+encodeURIComponent(m):"")};
-  var h=d.hero;
+  var h=d.hero,edit=location.search.indexOf("edit=1")>-1;
+  set("h_img",img(h.image,""));set("logo",img(d.site&&d.site.logo,""));
+  set("r_gal",map(d.gallery,function(x,i){var b="gallery."+i;return'<div class="g"'+I(b)+' data-img="'+b+'.image">'+img(x.image,"")+'</div>'}));
+  var gs=$("gallery");if(gs)gs.style.display=((d.gallery||[]).length||edit)?"":"none";
   set("h_tag",e(h.tag));set("h_title",br(h.title));set("h_text",e(h.text));
-  set("h_stats",map(h.stats,function(x){return"<div><b>"+e(x.n)+"</b><span>"+e(x.l)+"</span></div>"}));
-  set("r_ach",map(d.results,function(x){return'<div'+(x.top?' class="top"':'')+'><b>'+e(x.big)+'</b><span>'+e(x.text)+'</span></div>'}));
-  set("r_teams",map(d.teams,function(x){return"<span>"+e(x.name)+"<em>"+e(x.tag)+"</em></span>"}));
-  set("r_spec",map(d.services,function(x){return"<div><h3>"+e(x.title)+"</h3><p>"+e(x.text)+"</p></div>"}));
-  set("r_plans",map(d.plans,function(p){return'<div class="plan'+(p.popular?' pop':'')+'"><h3>'+e(p.name)+'</h3><div class="for">'+e(p.for)+'</div><div class="price">'+e(p.price)+' <small>'+e(p.unit)+'</small></div><ul>'+map(p.features,function(f){return"<li>"+e(f)+"</li>"})+'</ul><a class="btn'+(p.popular?'':' ghost')+'" href="'+wa("I want the "+p.name+" plan")+'" target="_blank" rel="noopener">'+e(p.button||"Choose this plan")+'</a></div>'}));
-  set("shopGrid",map(d.products,function(p){var free=Number(p.price)===0;return'<article class="item"><div class="cover">'+e(p.name)+'</div><div class="body"><h3>'+e(p.name)+'</h3><div class="p"><b>'+(free?"Free":"৳"+e(p.price))+'</b><s>৳'+e(p.old)+'</s></div><a class="btn" href="'+wa("I want to get: "+p.name)+'" target="_blank" rel="noopener">'+(free?"Get it free":"Buy now")+'</a></div></article>'}));
-  set("r_quotes",map(d.reviews,function(x){return"<blockquote>“"+e(x.text)+"”<cite>"+e(x.who)+"</cite></blockquote>"}));
-  set("r_faq",map(d.faq,function(x){return"<details><summary>"+e(x.q)+"</summary><p>"+e(x.a)+"</p></details>"}));
+  set("h_stats",map(h.stats,function(x,i){var b="hero.stats."+i;return"<div"+I(b)+"><b"+P(b+".n")+">"+e(x.n)+"</b><span"+P(b+".l")+">"+e(x.l)+"</span></div>"}));
+  set("r_ach",map(d.results,function(x,i){var b="results."+i;return'<div'+(x.top?' class="top"':'')+I(b,' data-flag="top"')+'><b'+P(b+".big")+'>'+e(x.big)+'</b><span'+P(b+".text")+'>'+e(x.text)+'</span></div>'}));
+  set("r_teams",map(d.teams,function(x,i){var b="teams."+i;return"<span"+I(b)+"><b"+P(b+".name")+">"+e(x.name)+"</b><em"+P(b+".tag")+">"+e(x.tag)+"</em></span>"}));
+  set("r_spec",map(d.services,function(x,i){var b="services."+i;return"<div"+I(b)+"><h3"+P(b+".title")+">"+e(x.title)+"</h3><p"+P(b+".text")+">"+e(x.text)+"</p></div>"}));
+  set("r_plans",map(d.plans,function(p,i){var b="plans."+i;return'<div class="plan'+(p.popular?' pop':'')+'"'+I(b,' data-flag="popular"')+'><h3'+P(b+".name")+'>'+e(p.name)+'</h3><div class="for"'+P(b+".for")+'>'+e(p.for)+'</div><div class="price"><span'+P(b+".price")+'>'+e(p.price)+'</span> <small'+P(b+".unit")+'>'+e(p.unit)+'</small></div><ul data-list="'+b+'.features">'+map(p.features,function(f,j){var q=b+".features."+j;return'<li'+I(q)+P(q)+'>'+e(f)+'</li>'})+'</ul><a class="btn'+(p.popular?'':' ghost')+'"'+P(b+".button")+' href="'+wa("I want the "+p.name+" plan")+'" target="_blank" rel="noopener">'+e(p.button||"Choose this plan")+'</a></div>'}));
+  set("shopGrid",map(d.products,function(p,i){var b="products."+i,free=Number(p.price)===0;return'<article class="item"'+I(b)+'><div class="cover'+(p.image?' ci':'')+'" data-img="'+b+'.image">'+(p.image?img(p.image,p.name):e(p.name))+'</div><div class="body"><h3'+P(b+".name")+'>'+e(p.name)+'</h3><div class="p"><b'+P(b+".price")+' data-num>'+(free?"Free":"৳"+e(p.price))+'</b><s'+P(b+".old")+' data-num>৳'+e(p.old)+'</s></div><a class="btn" href="'+wa("I want to get: "+p.name)+'" target="_blank" rel="noopener">'+(free?"Get it free":"Buy now")+'</a></div></article>'}));
+  set("r_quotes",map(d.reviews,function(x,i){var b="reviews."+i;return"<blockquote"+I(b)+">“<span"+P(b+".text")+">"+e(x.text)+"</span>”<cite"+P(b+".who")+">"+e(x.who)+"</cite></blockquote>"}));
+  set("r_faq",map(d.faq,function(x,i){var b="faq."+i;return"<details"+I(b)+"><summary><span"+P(b+".q")+">"+e(x.q)+"</span></summary><p"+P(b+".a")+">"+e(x.a)+"</p></details>"}));
   var c=d.contact;
-  set("c_list","<li>"+e(c.location)+'</li><li><a href="tel:+'+e(c.wa)+'">'+e(c.phone)+'</a></li><li><a href="mailto:'+e(c.email)+'">'+e(c.email)+'</a></li><li><a class="btn" href="'+wa("")+'" target="_blank" rel="noopener">Chat on WhatsApp</a></li>');
-  set("c_social",map(c.social,function(x){return'<a href="'+e(x.url)+'" target="_blank" rel="noopener">'+e(x.name)+"</a>"}));
-  var w=$("wa_float");if(w)w.href=wa("");
+  set("c_list","<li"+P("contact.location")+">"+e(c.location)+'</li><li><a href="tel:+'+e(c.wa)+'"'+P("contact.phone")+'>'+e(c.phone)+'</a></li><li><a href="mailto:'+e(c.email)+'"'+P("contact.email")+'>'+e(c.email)+'</a></li><li><a class="btn" data-link="contact.wa" href="'+wa("")+'" target="_blank" rel="noopener">Chat on WhatsApp</a></li>');
+  set("c_social",map(c.social,function(x,i){var b="contact.social."+i;return'<a'+I(b,' data-link="'+b+'.url"')+' href="'+e(x.url)+'" target="_blank" rel="noopener"><span'+P(b+".name")+'>'+e(x.name)+'</span></a>'}));
+  var w=$("wa_float");if(w){w.href=wa("");w.setAttribute("data-link","contact.wa")}
+  var T=d.text||{};
+  document.querySelectorAll('[data-p^="text."]').forEach(function(n){var k=n.getAttribute("data-p").slice(5);if(T[k]!=null)n.textContent=T[k]});
 }
+window.renderSite=render;
+if(location.search.indexOf("edit=1")<0)fetch("content.json?v="+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){});
 })();
 </script>
 </body>
