@@ -9,7 +9,7 @@
         "l": ""
       }
     ],
-    "image": "images/1795932156584.webp"
+    "image": "images/1795935225546.webp"
   },
   "results": [
     {
@@ -371,5 +371,31 @@
   },
   "site": {
     "logo": "images/1795932198028.webp"
-  }
+  },
+  "resources": [
+    {
+      "title": "Info maps"
+    },
+    {
+      "title": "Time maps"
+    },
+    {
+      "title": "Zig zag rotations"
+    },
+    {
+      "title": "Fight strategies"
+    },
+    {
+      "title": "Regional meta"
+    },
+    {
+      "title": "Formations"
+    },
+    {
+      "title": "CS strategies"
+    },
+    {
+      "title": "Loadouts"
+    }
+  ]
 }
