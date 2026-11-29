@@ -26,7 +26,11 @@ main>section:nth-of-type(even){background:#0a101f}
 .rv{opacity:0;transform:translateY(50px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .ach>.rv,.svc>.rv{transform:translateX(-50px)}
 .team.rv,.lang.rv{transform:translateY(30px) scale(.85)}
+.rv.rv.up:not(.in){transform:translateY(-50px)}
+.ach>.rv.rv.up:not(.in),.svc>.rv.rv.up:not(.in){transform:translateX(-50px)}
+.team.rv.rv.up:not(.in),.lang.rv.rv.up:not(.in){transform:translateY(-30px) scale(.85)}
 .rv.rv.in{opacity:1;transform:none}
+html .hero.away .wrap>*{animation:none!important}
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
   html:not(.editing) .hero .wrap>*{animation:up .8s ease both}
@@ -401,18 +405,28 @@ function render(d){
 window.renderSite=render;
 function reveal(){
   if(!window.IntersectionObserver||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  /* replays in both directions: show when it comes into view, reset once fully off screen */
   var io=new IntersectionObserver(function(list){
     var k=0;
     list.forEach(function(x){
-      if(!x.isIntersecting)return;
-      var n=x.target,wait=Math.min(k++,10)*110;io.unobserve(n);
-      setTimeout(function(){
-        n.classList.add("in");
-        setTimeout(function(){n.classList.remove("rv","in")},1800);
-      },wait);
+      var n=x.target;
+      if(!x.isIntersecting||n.classList.contains("in"))return;
+      clearTimeout(n.rvT);
+      n.rvT=setTimeout(function(){n.classList.add("in")},Math.min(k++,10)*110);
     });
-  },{rootMargin:"0px 0px -40px 0px"});
-  document.querySelectorAll("main>section:not(.hero) h2,main>section:not(.hero) .lead,.bar,.ach>div,.team,.feat,.svc>div,.car,.gbox,.lang,.contact").forEach(function(n){n.classList.add("rv");io.observe(n)});
+  },{rootMargin:"-80px 0px -40px 0px"});
+  var out=new IntersectionObserver(function(list){
+    list.forEach(function(x){
+      var n=x.target;
+      if(x.isIntersecting)return;
+      clearTimeout(n.rvT);
+      n.classList.toggle("up",x.boundingClientRect.top<0);
+      n.classList.remove("in");
+    });
+  });
+  var hero=document.querySelector(".hero");
+  new IntersectionObserver(function(l){hero.classList.toggle("away",!l[l.length-1].isIntersecting)}).observe(hero);
+  document.querySelectorAll("main>section:not(.hero) h2,main>section:not(.hero) .lead,.bar,.ach>div,.team,.feat,.svc>div,.car,.gbox,.lang,.contact").forEach(function(n){n.classList.add("rv");io.observe(n);out.observe(n)});
 }
 document.querySelectorAll(".cb").forEach(function(b){b.onclick=function(){
   var t=b.closest(".car").querySelector(".track"),w=t.firstElementChild?t.firstElementChild.offsetWidth+14:260;
